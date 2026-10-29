@@ -39,7 +39,7 @@ export function similarity(a, b) {
   return (2 * shared) / (ta.size + tb.size);
 }
 
-const VERSION_WORDS = ['remix', 'live', 'acoustic', 'instrumental', 'karaoke', 'cover', 'edit', 'extended', 'sped', 'slowed', 'nightcore', 'acapella'];
+const VERSION_WORDS = ['remix', 'live', 'acoustic', 'instrumental', 'karaoke', 'cover', 'edit', 'extended', 'sped', 'slowed', 'nightcore', 'acapella', 'deluxe', 'anniversary', 'drumless'];
 
 function titleScore(track, candidate) {
   const full = similarity(track.title, candidate.title);
@@ -84,11 +84,27 @@ export function scoreCandidate(track, candidate) {
   return score + (KIND_ADJUSTMENT[candidate.kind] ?? 0);
 }
 
+/** Scores an album result: title and artists, plus the release year when both sides have it. */
+export function scoreAlbumCandidate(album, candidate) {
+  let score = 0.55 * titleScore(album, candidate) + 0.35 * artistScore(album, candidate);
+  if (!album.year || !candidate.year) return score / 0.9;
+  const gap = Math.abs(album.year - candidate.year);
+  return score + 0.1 * (gap === 0 ? 1 : gap === 1 ? 0.5 : 0);
+}
+
 /** Returns { candidate, score } for the best result, or null when none is good enough. */
 export function pickBestMatch(track, candidates, minScore = MIN_SCORE) {
+  return pickBest(track, candidates, minScore, scoreCandidate);
+}
+
+export function pickBestAlbum(album, candidates, minScore = MIN_SCORE) {
+  return pickBest(album, candidates, minScore, scoreAlbumCandidate);
+}
+
+function pickBest(item, candidates, minScore, scoreFn) {
   let best = null;
   for (const candidate of candidates) {
-    const score = scoreCandidate(track, candidate);
+    const score = scoreFn(item, candidate);
     if (!best || score > best.score) best = { candidate, score };
   }
   return best && best.score >= minScore ? best : null;

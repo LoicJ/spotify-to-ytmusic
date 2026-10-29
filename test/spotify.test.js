@@ -1,7 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fetchTrackMetadata, parseEmbedMetadata, parseSpotifyLink, parseTrackMetadata, resolveShortLink } from '../src/lib/spotify.js';
+import {
+  fetchSpotifyMetadata,
+  fetchTrackMetadata,
+  parseAlbumMetadata,
+  parseEmbedAlbumMetadata,
+  parseEmbedMetadata,
+  parseSpotifyLink,
+  parseTrackMetadata,
+  resolveShortLink,
+} from '../src/lib/spotify.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 const ID = '4cOdK2wGLETKBW3PvgPWqT';
@@ -116,4 +125,36 @@ test('fetches without cookies and falls back to the embed page', async () => {
 test('explains both failures when no source works', async () => {
   const fakeFetch = async () => ({ ok: false, status: 503, text: async () => '' });
   await assert.rejects(fetchTrackMetadata('2YpeDb67231RjR0MgVLzsG', fakeFetch), /HTTP 503.*HTTP 503/);
+});
+
+test('reads album metadata from a Spotify album page', () => {
+  assert.deepEqual(parseAlbumMetadata(fixture('spotify-album-meta.html')), {
+    title: 'Random Access Memories',
+    artists: ['Daft Punk'],
+    year: 2013,
+  });
+});
+
+test('keeps " - " inside album titles', () => {
+  const html =
+    '<meta property="og:title" content="Listen to Hits - Vol. 2 - Album by Some Band | Spotify"/>' +
+    '<meta property="og:description" content="Some Band, Guest · album · 1999 · 12 songs"/>';
+  assert.deepEqual(parseAlbumMetadata(html), { title: 'Hits - Vol. 2', artists: ['Some Band', 'Guest'], year: 1999 });
+});
+
+test('reads album metadata from the embed page, artists from the subtitle', () => {
+  const data = { props: { pageProps: { state: { data: { entity: { type: 'album', name: 'Random Access Memories', subtitle: 'Daft Punk' } } } } } };
+  const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(data)}</script>`;
+  assert.deepEqual(parseEmbedAlbumMetadata(html), { title: 'Random Access Memories', artists: ['Daft Punk'], year: null });
+});
+
+test('fetches album metadata from the album page', async () => {
+  const urls = [];
+  const fakeFetch = async (url) => {
+    urls.push(url);
+    return { ok: true, text: async () => fixture('spotify-album-meta.html') };
+  };
+  const album = await fetchSpotifyMetadata('album', '4m2880jivSbbyEGAKfITCa', fakeFetch);
+  assert.equal(album.title, 'Random Access Memories');
+  assert.deepEqual(urls, ['https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa']);
 });

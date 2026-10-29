@@ -1,7 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseDuration, parseResultRow, parseResultRows, searchUrl, watchUrl } from '../src/lib/ytmusic.js';
+import {
+  albumUrl,
+  parseAlbumRow,
+  parseAlbumRows,
+  parseDuration,
+  parseResultRow,
+  parseResultRows,
+  searchUrl,
+  watchUrl,
+} from '../src/lib/ytmusic.js';
 
 const pageRows = JSON.parse(readFileSync(new URL('./fixtures/ytm-search-page-rows.json', import.meta.url), 'utf8'));
 
@@ -61,4 +70,23 @@ test('drops duplicate rows and keeps the one with an album', () => {
   assert.equal(parsed.length, 1);
   assert.equal(parsed[0].album, 'Album');
   assert.equal(parseResultRows(pageRows).length, 7);
+});
+
+const albumRows = JSON.parse(readFileSync(new URL('./fixtures/ytm-search-page-album-ram.json', import.meta.url), 'utf8'));
+
+test('reads album rows: browse id, artists and year', () => {
+  assert.equal(albumUrl('MPREb_K8qWMWVqXGi'), 'https://music.youtube.com/browse/MPREb_K8qWMWVqXGi');
+  assert.deepEqual(parseAlbumRow(albumRows[0]), {
+    browseId: 'MPREb_K8qWMWVqXGi',
+    title: 'Random Access Memories',
+    artists: ['Daft Punk'],
+    year: 2013,
+  });
+  // Artist and song rows are not albums.
+  assert.equal(parseAlbumRow(albumRows[2]), null);
+  assert.equal(parseAlbumRow(albumRows[3]), null);
+});
+
+test('drops duplicate album rows', () => {
+  assert.deepEqual(parseAlbumRows(albumRows).map((a) => a.browseId), ['MPREb_K8qWMWVqXGi', 'MPREb_OgeEnoHTsCm']);
 });

@@ -72,48 +72,95 @@ export function parseTrackMetadata(html) {
   };
 }
 
-/** Extracts track metadata from the Spotify embed player page (its __NEXT_DATA__ JSON). */
-export function parseEmbedMetadata(html) {
+/** Extracts title, artists and year from a Spotify album page. */
+export function parseAlbumMetadata(html) {
+  const rawTitle = metaContent(html, 'og:title');
+  if (!rawTitle) return null;
+  // og:title looks like "Listen to Random Access Memories - Album by Daft Punk | Spotify".
+  const title = rawTitle.match(/^Listen to (.+) - (?:Album|Single|EP|Compilation) by .+ \| Spotify$/)?.[1] ?? rawTitle;
+  // og:description looks like "Daft Punk · album · 2013 · 13 songs".
+  const parts = (metaContent(html, 'og:description') ?? '').split(' · ');
+  const year = Number((metaContent(html, 'music:release_date') ?? parts[2] ?? '').slice(0, 4));
+  return {
+    title,
+    artists: (parts[0] ?? '').split(', ').map((a) => a.trim()).filter(Boolean),
+    year: Number.isInteger(year) && year > 1900 ? year : null,
+  };
+}
+
+function embedEntity(html) {
   const json = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
   if (!json) return null;
-  let entity;
   try {
-    entity = JSON.parse(json)?.props?.pageProps?.state?.data?.entity;
+    return JSON.parse(json)?.props?.pageProps?.state?.data?.entity ?? null;
   } catch {
     return null;
   }
+}
+
+function embedArtists(entity) {
+  const names = (entity.artists ?? []).map((artist) => artist?.name).filter(Boolean);
+  // Album entities only carry a "subtitle" with the artist names.
+  return names.length > 0 ? names : String(entity.subtitle ?? '').split(', ').map((a) => a.trim()).filter(Boolean);
+}
+
+/** Extracts track metadata from the Spotify embed player page (its __NEXT_DATA__ JSON). */
+export function parseEmbedMetadata(html) {
+  const entity = embedEntity(html);
   const title = entity?.name ?? entity?.title;
   if (!title) return null;
   const duration = Number(entity.duration);
   return {
     title,
-    artists: (entity.artists ?? []).map((artist) => artist?.name).filter(Boolean),
+    artists: embedArtists(entity),
     album: null,
     durationSeconds: Number.isFinite(duration) && duration > 0 ? Math.round(duration / 1000) : null,
   };
 }
 
+/** Extracts album metadata from the Spotify embed player page (no release year there). */
+export function parseEmbedAlbumMetadata(html) {
+  const entity = embedEntity(html);
+  const title = entity?.name ?? entity?.title;
+  if (!title) return null;
+  return { title, artists: embedArtists(entity), year: null };
+}
+
+const SOURCES = {
+  track: [
+    { url: (id) => `https://open.spotify.com/track/${id}`, parse: parseTrackMetadata },
+    { url: (id) => `https://open.spotify.com/embed/track/${id}`, parse: parseEmbedMetadata },
+  ],
+  album: [
+    { url: (id) => `https://open.spotify.com/album/${id}`, parse: parseAlbumMetadata },
+    { url: (id) => `https://open.spotify.com/embed/album/${id}`, parse: parseEmbedAlbumMetadata },
+  ],
+};
+
 /**
- * Reads a track's metadata. Tries the public track page first, then the embed player page.
- * Requests go without cookies: when signed in to Spotify, the track page can come back
+ * Reads a track's or album's metadata. Tries the public page first, then the embed player page.
+ * Requests go without cookies: when signed in to Spotify, the page can come back
  * without the metadata tags.
  */
-export async function fetchTrackMetadata(id, fetchImpl = fetch) {
-  const sources = [
-    { url: trackUrl(id), parse: parseTrackMetadata },
-    { url: `https://open.spotify.com/embed/track/${id}`, parse: parseEmbedMetadata },
-  ];
+export async function fetchSpotifyMetadata(type, id, fetchImpl = fetch) {
+  const sources = SOURCES[type];
+  if (!sources) throw new Error(`No metadata source for Spotify ${type}`);
   const failures = [];
-  for (const { url, parse } of sources) {
+  for (const source of sources) {
+    const url = source.url(id);
     try {
       const response = await fetchImpl(url, { credentials: 'omit' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const metadata = parse(await response.text());
+      const metadata = source.parse(await response.text());
       if (metadata) return metadata;
-      failures.push(`${url}: no track metadata`);
+      failures.push(`${url}: no ${type} metadata`);
     } catch (error) {
       failures.push(`${url}: ${error.message}`);
     }
   }
-  throw new Error(`Could not read the Spotify track. ${failures.join('; ')}`);
+  throw new Error(`Could not read the Spotify ${type}. ${failures.join('; ')}`);
+}
+
+export function fetchTrackMetadata(id, fetchImpl = fetch) {
+  return fetchSpotifyMetadata('track', id, fetchImpl);
 }

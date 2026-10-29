@@ -1,5 +1,5 @@
 // Runs on YouTube Music search pages. When the extension opened this tab for a
-// Spotify song, it reads the visible results, asks the service worker for the best
+// Spotify song or album, it reads the visible results, asks the service worker for the best
 // match and opens it. Searches made by hand are left alone.
 
 (async () => {
@@ -48,6 +48,8 @@
       rows.push({
         title: titleEl?.textContent.trim() ?? '',
         titleHref,
+        // First link of the row: album rows link to browse/MPRE… there, not from their title.
+        href: el.querySelector('a[href]')?.getAttribute('href') ?? '',
         videoType: videoTypes[titleHref.match(/[?&]v=([\w-]{11})/)?.[1]] ?? null,
         links: [...(secondary?.querySelectorAll('a[href]') ?? [])].map((a) => ({
           href: a.getAttribute('href'),
@@ -80,13 +82,17 @@
     setTimeout(() => notice.remove(), 6000);
   }
 
-  const { videoId } = (await send({ type: 'pick-match', rows: await waitForRows() })) ?? {};
-  if (!videoId) {
+  const { target } = (await send({ type: 'pick-match', rows: await waitForRows() })) ?? {};
+  if (!target) {
     showNotice(chrome.i18n.getMessage('searchNoMatch'));
     return;
   }
   // Clicking the result keeps YouTube Music's in-app navigation; the URL is the fallback.
-  const link = [...document.querySelectorAll(`a[href*="watch?v=${videoId}"]`)].find((a) => a.textContent.trim());
+  const id = encodeURIComponent(target.id);
+  const link =
+    target.kind === 'album'
+      ? document.querySelector(`a[href="browse/${target.id}"]`)
+      : [...document.querySelectorAll(`a[href*="watch?v=${target.id}"]`)].find((a) => a.textContent.trim());
   if (link) link.click();
-  else location.assign(`/watch?v=${encodeURIComponent(videoId)}`);
+  else location.assign(target.kind === 'album' ? `/browse/${id}` : `/watch?v=${id}`);
 })();

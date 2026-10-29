@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { coreTitle, normalize, pickBestMatch, searchQuery } from '../src/lib/match.js';
-import { parseResultRows } from '../src/lib/ytmusic.js';
+import { coreTitle, normalize, pickBestAlbum, pickBestMatch, searchQuery } from '../src/lib/match.js';
+import { parseAlbumRows, parseResultRows } from '../src/lib/ytmusic.js';
 
 // Rows read from real YouTube Music search pages.
 const page = (name) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
@@ -91,5 +91,31 @@ test('returns null when nothing is close enough', () => {
   const best = pickBestMatch(rick, [
     { videoId: 'x', title: 'Never Give You Up', artists: ['Jerry Butler'], durationSeconds: null, kind: 'song' },
   ]);
+  assert.equal(best, null);
+});
+
+const ram = { title: 'Random Access Memories', artists: ['Daft Punk'], year: 2013 };
+
+test('picks the original album, not the Drumless Edition', () => {
+  const best = pickBestAlbum(ram, parseAlbumRows(page('ytm-search-page-album-ram.json')));
+  assert.equal(best.candidate.browseId, 'MPREb_K8qWMWVqXGi');
+});
+
+test('picks the right album without a release year', () => {
+  const best = pickBestAlbum({ ...ram, year: null }, parseAlbumRows(page('ytm-search-page-album-ram.json')));
+  assert.equal(best.candidate.browseId, 'MPREb_K8qWMWVqXGi');
+});
+
+test('prefers the deluxe edition when the Spotify album is the deluxe one', () => {
+  const album = { title: 'Future Nostalgia (The Moonlight Edition)', artists: ['Dua Lipa'], year: 2021 };
+  const best = pickBestAlbum(album, [
+    { browseId: 'standard', title: 'Future Nostalgia', artists: ['Dua Lipa'], year: 2020 },
+    { browseId: 'moonlight', title: 'Future Nostalgia (The Moonlight Edition)', artists: ['Dua Lipa'], year: 2021 },
+  ]);
+  assert.equal(best.candidate.browseId, 'moonlight');
+});
+
+test('returns no album when the artist does not match', () => {
+  const best = pickBestAlbum(ram, [{ browseId: 'x', title: 'Memories', artists: ['Someone Else'], year: 2013 }]);
   assert.equal(best, null);
 });

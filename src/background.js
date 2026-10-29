@@ -1,13 +1,29 @@
 // Service worker: context menu entries and messages from the popup and content scripts.
 //
-// Flow: read the Spotify track, open a YouTube Music search in a new tab and remember
-// the track for that tab. The search page script then sends the visible results back,
-// the best match is picked here, and the page opens it.
+// Flow: read the Spotify track or album, open a YouTube Music search in a new tab and
+// remember what to look for in that tab. The search page script then sends the visible
+// results back, the best match is picked here, and the page opens it.
 
 import { prepareSpotifyLink, UnsupportedLinkError } from './lib/resolve.js';
 import { parseSpotifyLink } from './lib/spotify.js';
-import { parseResultRows, watchUrl } from './lib/ytmusic.js';
-import { pickBestMatch } from './lib/match.js';
+import { albumUrl, parseAlbumRows, parseResultRows, watchUrl } from './lib/ytmusic.js';
+import { pickBestAlbum, pickBestMatch } from './lib/match.js';
+
+/** How to find each Spotify type among the search results, and where the match lives. */
+const MATCHERS = {
+  track: {
+    pick: (item, rows) => pickBestMatch(item, parseResultRows(rows)),
+    target: (candidate) => ({ kind: 'song', id: candidate.videoId }),
+  },
+  album: {
+    pick: (item, rows) => pickBestAlbum(item, parseAlbumRows(rows)),
+    target: (candidate) => ({ kind: 'album', id: candidate.browseId }),
+  },
+};
+
+function targetUrl(target) {
+  return target.kind === 'album' ? albumUrl(target.id) : watchUrl(target.id);
+}
 
 const MENU_LINK = 'open-link-in-ytmusic';
 const MENU_PAGE = 'open-page-in-ytmusic';
@@ -51,14 +67,15 @@ async function prepareCached(link) {
 
 async function openInYouTubeMusic(link, sourceTab) {
   const prepared = await prepareCached(link);
-  const knownVideoId = await store.get(`match:${prepared.spotifyId}`);
+  const matchKey = `match:${prepared.type}:${prepared.spotifyId}`;
+  const known = await store.get(matchKey);
   const tab = await chrome.tabs.create({
-    url: knownVideoId ? watchUrl(knownVideoId) : prepared.searchUrl,
+    url: known ? targetUrl(known) : prepared.searchUrl,
     index: sourceTab ? sourceTab.index + 1 : undefined,
     openerTabId: sourceTab?.id,
   });
-  if (!knownVideoId) {
-    await store.set(`pending:${tab.id}`, { spotifyId: prepared.spotifyId, track: prepared.track, createdAt: Date.now() });
+  if (!known) {
+    await store.set(`pending:${tab.id}`, { type: prepared.type, matchKey, item: prepared.item, createdAt: Date.now() });
   }
   return prepared;
 }
@@ -73,14 +90,17 @@ async function getPending(tabId) {
   return pending;
 }
 
+/** Returns { target: { kind: 'song' | 'album', id } } or { target: null } when nothing is close enough. */
 async function pickMatch(tabId, rows) {
   const pending = await getPending(tabId);
-  if (!pending) return { videoId: null };
+  const matcher = MATCHERS[pending?.type];
+  if (!matcher) return { target: null };
   await store.remove(`pending:${tabId}`);
-  const best = pickBestMatch(pending.track, parseResultRows(rows));
-  if (!best) return { videoId: null };
-  await store.set(`match:${pending.spotifyId}`, best.candidate.videoId);
-  return { videoId: best.candidate.videoId, score: best.score };
+  const best = matcher.pick(pending.item, rows);
+  if (!best) return { target: null };
+  const target = matcher.target(best.candidate);
+  await store.set(pending.matchKey, target);
+  return { target, score: best.score };
 }
 
 function errorMessage(error) {

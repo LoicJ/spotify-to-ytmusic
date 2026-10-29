@@ -10,6 +10,10 @@ export function watchUrl(videoId) {
   return `https://music.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
 }
 
+export function albumUrl(browseId) {
+  return `https://music.youtube.com/browse/${encodeURIComponent(browseId)}`;
+}
+
 export function parseDuration(text) {
   const match = String(text).trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
   if (!match) return null;
@@ -18,8 +22,9 @@ export function parseDuration(text) {
 
 /**
  * Turns a raw row from the search page into a candidate.
- * Raw row: { title, titleHref, links: [{ href, text }], subtitle }, where links
- * and subtitle come from the row's second line ("Song • Artist • Album …").
+ * Raw row: { title, titleHref, href, videoType, links: [{ href, text }], subtitle }, where
+ * href is the row's first link, and links and subtitle come from its second line
+ * ("Song • Artist • Album …").
  * Returns { videoId, title, artists, album, durationSeconds, kind } or null.
  */
 export function parseResultRow(row) {
@@ -60,6 +65,32 @@ export function parseResultRows(rows) {
     const previous = seen.get(candidate.videoId);
     // Keep the most informative copy.
     if (!previous || (candidate.album && !previous.album)) seen.set(candidate.videoId, candidate);
+  }
+  return [...seen.values()];
+}
+
+/**
+ * Turns a raw row into an album candidate (albums, singles and EPs link to browse/MPRE…).
+ * Returns { browseId, title, artists, year } or null.
+ */
+export function parseAlbumRow(row) {
+  const browseId = String(row?.href ?? '').match(/(?:^|\/)browse\/(MPRE[\w-]+)/)?.[1];
+  const title = String(row?.title ?? '').trim();
+  if (!browseId || !title) return null;
+  const artists = (row.links ?? [])
+    .filter((link) => /(^|\/)channel\//.test(link.href))
+    .map((link) => link.text.trim());
+  // The subtitle looks like "Album • Daft Punk • 2013".
+  const year = Number(String(row.subtitle ?? '').match(/\b(19|20)\d{2}\b/)?.[0]);
+  return { browseId, title, artists: [...new Set(artists)], year: Number.isInteger(year) ? year : null };
+}
+
+/** Parses album rows and drops duplicates (the top result card repeats the first album). */
+export function parseAlbumRows(rows) {
+  const seen = new Map();
+  for (const row of rows ?? []) {
+    const candidate = parseAlbumRow(row);
+    if (candidate && !seen.has(candidate.browseId)) seen.set(candidate.browseId, candidate);
   }
   return [...seen.values()];
 }

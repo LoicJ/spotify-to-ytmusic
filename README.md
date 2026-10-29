@@ -1,22 +1,22 @@
 # Spotify to YouTube Music
 
-Chrome extension that opens Spotify song links in YouTube Music.
+Chrome extension that opens Spotify song and album links in YouTube Music.
 
 ## What it does
 
 - **Right-click a Spotify link** anywhere → "Open link in YouTube Music".
-- **On an `open.spotify.com` song page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
-- **Extension popup** → paste a link, or use the current tab when it is a Spotify song.
+- **On an `open.spotify.com` song or album page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
+- **Extension popup** → paste a link, or use the current tab when it is a Spotify song or album.
 
-Supported links: `open.spotify.com/track/…` (with `intl-xx/` and `?si=`), `spotify:track:…`, `spotify.link/…` and `spoti.fi/…`.
-Only songs for now; albums and playlists show a message.
+Supported links: `open.spotify.com/track/…` and `/album/…` (with `intl-xx/` and `?si=`), `spotify:track:…`, `spotify:album:…`, `spotify.link/…` and `spoti.fi/…`.
+Playlists show a message for now.
 
 ## How the match works
 
-1. Read title, artists and duration from the public Spotify page (`og:` and `music:` meta tags). No Spotify API key needed.
+1. Read title, artists and duration (song) or year (album) from the public Spotify page, or from its embed player page. No Spotify API key needed.
 2. Open a YouTube Music search (`artist + title`) in a new tab.
 3. On that page, read the visible results, including each result's type (song, official video, user upload).
-4. Score each result on title, artists, version words (remix, live, radio edit…) and type, then open the best one.
+4. Score each result on title, artists, version words (remix, live, radio edit, deluxe…) and type or year, then open the best song or album.
 5. If no result is close enough, stay on the search page and show a short notice.
 
 No API key and no direct call to YouTube Music's servers: the extension only reads the page you see.
@@ -44,5 +44,5 @@ npm run zip                                 # package for the Chrome Web Store
 
 ## Next
 
-- Playlists and albums: resolve each song, then show the list or build a YouTube Music queue.
+- Playlists: resolve each song, then show the list or build a YouTube Music queue.
 - Optional YouTube Data API v3 (free key) for a direct match without the search page.
