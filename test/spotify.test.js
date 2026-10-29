@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseSpotifyLink, parseTrackMetadata, resolveShortLink } from '../src/lib/spotify.js';
+import { fetchTrackMetadata, parseEmbedMetadata, parseSpotifyLink, parseTrackMetadata, resolveShortLink } from '../src/lib/spotify.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 const ID = '4cOdK2wGLETKBW3PvgPWqT';
@@ -84,4 +84,36 @@ test('decodes HTML entities in metadata', () => {
 
 test('returns null when the page has no track metadata', () => {
   assert.equal(parseTrackMetadata('<html></html>'), null);
+});
+
+const embedHtml = `<html><script id="__NEXT_DATA__" type="application/json">${fixture('spotify-embed-multi-artist.json')}</script></html>`;
+
+test('reads track metadata from the Spotify embed page', () => {
+  assert.deepEqual(parseEmbedMetadata(embedHtml), {
+    title: 'Old Town Road (feat. Billy Ray Cyrus) - Remix',
+    artists: ['Lil Nas X', 'Billy Ray Cyrus'],
+    album: null,
+    durationSeconds: 157,
+  });
+  assert.equal(parseEmbedMetadata('<html></html>'), null);
+  assert.equal(parseEmbedMetadata('<script id="__NEXT_DATA__" type="application/json">{oops</script>'), null);
+});
+
+test('fetches without cookies and falls back to the embed page', async () => {
+  const calls = [];
+  const fakeFetch = async (url, options) => {
+    calls.push({ url, credentials: options?.credentials });
+    // Signed-in style answer: a page without the metadata tags.
+    if (url.includes('/embed/')) return { ok: true, text: async () => embedHtml };
+    return { ok: true, text: async () => '<html><body>app shell</body></html>' };
+  };
+  const metadata = await fetchTrackMetadata('2YpeDb67231RjR0MgVLzsG', fakeFetch);
+  assert.equal(metadata.title, 'Old Town Road (feat. Billy Ray Cyrus) - Remix');
+  assert.deepEqual(calls.map((c) => c.credentials), ['omit', 'omit']);
+  assert.ok(calls[1].url.endsWith('/embed/track/2YpeDb67231RjR0MgVLzsG'));
+});
+
+test('explains both failures when no source works', async () => {
+  const fakeFetch = async () => ({ ok: false, status: 503, text: async () => '' });
+  await assert.rejects(fetchTrackMetadata('2YpeDb67231RjR0MgVLzsG', fakeFetch), /HTTP 503.*HTTP 503/);
 });

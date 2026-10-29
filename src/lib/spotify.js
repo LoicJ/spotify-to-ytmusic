@@ -72,10 +72,48 @@ export function parseTrackMetadata(html) {
   };
 }
 
+/** Extracts track metadata from the Spotify embed player page (its __NEXT_DATA__ JSON). */
+export function parseEmbedMetadata(html) {
+  const json = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
+  if (!json) return null;
+  let entity;
+  try {
+    entity = JSON.parse(json)?.props?.pageProps?.state?.data?.entity;
+  } catch {
+    return null;
+  }
+  const title = entity?.name ?? entity?.title;
+  if (!title) return null;
+  const duration = Number(entity.duration);
+  return {
+    title,
+    artists: (entity.artists ?? []).map((artist) => artist?.name).filter(Boolean),
+    album: null,
+    durationSeconds: Number.isFinite(duration) && duration > 0 ? Math.round(duration / 1000) : null,
+  };
+}
+
+/**
+ * Reads a track's metadata. Tries the public track page first, then the embed player page.
+ * Requests go without cookies: when signed in to Spotify, the track page can come back
+ * without the metadata tags.
+ */
 export async function fetchTrackMetadata(id, fetchImpl = fetch) {
-  const response = await fetchImpl(trackUrl(id));
-  if (!response.ok) throw new Error(`Spotify page returned ${response.status}`);
-  const metadata = parseTrackMetadata(await response.text());
-  if (!metadata) throw new Error('No track metadata found on the Spotify page');
-  return metadata;
+  const sources = [
+    { url: trackUrl(id), parse: parseTrackMetadata },
+    { url: `https://open.spotify.com/embed/track/${id}`, parse: parseEmbedMetadata },
+  ];
+  const failures = [];
+  for (const { url, parse } of sources) {
+    try {
+      const response = await fetchImpl(url, { credentials: 'omit' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const metadata = parse(await response.text());
+      if (metadata) return metadata;
+      failures.push(`${url}: no track metadata`);
+    } catch (error) {
+      failures.push(`${url}: ${error.message}`);
+    }
+  }
+  throw new Error(`Could not read the Spotify track. ${failures.join('; ')}`);
 }
