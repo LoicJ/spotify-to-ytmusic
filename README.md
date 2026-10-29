@@ -1,0 +1,48 @@
+# Spotify to YouTube Music
+
+Chrome extension that opens Spotify song links in YouTube Music.
+
+## What it does
+
+- **Right-click a Spotify link** anywhere → "Open link in YouTube Music".
+- **On an `open.spotify.com` song page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
+- **Extension popup** → paste a link, or use the current tab when it is a Spotify song.
+
+Supported links: `open.spotify.com/track/…` (with `intl-xx/` and `?si=`), `spotify:track:…`, `spotify.link/…` and `spoti.fi/…`.
+Only songs for now; albums and playlists show a message.
+
+## How the match works
+
+1. Read title, artists and duration from the public Spotify page (`og:` and `music:` meta tags). No Spotify API key needed.
+2. Open a YouTube Music search (`artist + title`) in a new tab.
+3. On that page, read the visible results, including each result's type (song, official video, user upload).
+4. Score each result on title, artists, version words (remix, live, radio edit…) and type, then open the best one.
+5. If no result is close enough, stay on the search page and show a short notice.
+
+No API key and no direct call to YouTube Music's servers: the extension only reads the page you see.
+Searches you make yourself on YouTube Music are left alone. A song found once opens directly next time (cache for the browser session).
+
+## Install (developer mode)
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and pick this folder.
+3. After a code change, click the reload icon on the extension card.
+
+## Develop
+
+```bash
+npm test                                    # unit tests (Node 20+, no dependencies)
+node scripts/try.mjs <spotify link>...      # live check of the Spotify side (track and search URL)
+npm run icons                               # redraw the icons
+npm run zip                                 # package for the Chrome Web Store
+```
+
+## Limits
+
+- Reading the search page depends on YouTube Music's page structure, which can change. The search page stays usable when it does.
+- YouTube Music's internal search API answers 403 to extension requests, and the Odesli (song.link) public API is closed. Hence the page reading.
+
+## Next
+
+- Playlists and albums: resolve each song, then show the list or build a YouTube Music queue.
+- Optional YouTube Data API v3 (free key) for a direct match without the search page.

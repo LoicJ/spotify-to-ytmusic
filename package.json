@@ -1,0 +1,12 @@
+{
+  "name": "spotify-to-ytmusic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that opens Spotify song links in YouTube Music.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "icons": "python3 scripts/make_icons.py",
+    "zip": "rm -f dist.zip && zip -r dist.zip manifest.json _locales icons src -x '*.DS_Store'"
+  }
+}

@@ -1,0 +1,35 @@
+/* Floating button on Spotify song pages, in the Atolls style: lime fill, near-black text. */
+#stym-open-button {
+  position: fixed;
+  right: 24px;
+  bottom: 104px; /* Stays above Spotify's player bar. */
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4ff48;
+  color: #141414;
+  font: 600 14px/1 Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+#stym-open-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#stym-open-button:focus-visible {
+  outline: 3px solid #6fcdff;
+  outline-offset: 2px;
+}
+
+#stym-open-button:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}

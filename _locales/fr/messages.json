@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Spotify vers YouTube Music" },
+  "extDescription": { "message": "Ouvre les liens de chansons Spotify dans YouTube Music." },
+  "menuOpenLink": { "message": "Ouvrir le lien dans YouTube Music" },
+  "menuOpenPage": { "message": "Ouvrir cette chanson dans YouTube Music" },
+  "pageButton": { "message": "Écouter sur YouTube Music" },
+  "pageButtonLoading": { "message": "Recherche…" },
+  "popupTitle": { "message": "Ouvrir une chanson Spotify dans YouTube Music" },
+  "popupLabel": { "message": "Lien de la chanson Spotify" },
+  "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
+  "popupSubmit": { "message": "Ouvrir dans YouTube Music" },
+  "popupLoading": { "message": "Recherche dans YouTube Music…" },
+  "searchNoMatch": { "message": "Pas de correspondance exacte. Choisis la chanson dans ces résultats." },
+  "errorNotSpotify": { "message": "Ce n'est pas un lien Spotify." },
+  "errorUnsupportedType": {
+    "message": "Seules les chansons sont prises en charge pour l'instant (ce lien est de type $TYPE$).",
+    "placeholders": { "type": { "content": "$1" } }
+  },
+  "errorGeneric": { "message": "Un problème est survenu. Réessaie dans un instant." }
+}

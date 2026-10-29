@@ -1,0 +1,20 @@
+{
+  "extName": { "message": "Spotify to YouTube Music" },
+  "extDescription": { "message": "Open Spotify song links in YouTube Music." },
+  "menuOpenLink": { "message": "Open link in YouTube Music" },
+  "menuOpenPage": { "message": "Open this song in YouTube Music" },
+  "pageButton": { "message": "Play on YouTube Music" },
+  "pageButtonLoading": { "message": "Searching…" },
+  "popupTitle": { "message": "Open a Spotify song in YouTube Music" },
+  "popupLabel": { "message": "Spotify song link" },
+  "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
+  "popupSubmit": { "message": "Open in YouTube Music" },
+  "popupLoading": { "message": "Searching YouTube Music…" },
+  "searchNoMatch": { "message": "No exact match found. Pick the song from these results." },
+  "errorNotSpotify": { "message": "This is not a Spotify link." },
+  "errorUnsupportedType": {
+    "message": "Only songs are supported for now (this link is a $TYPE$).",
+    "placeholders": { "type": { "content": "$1" } }
+  },
+  "errorGeneric": { "message": "Something went wrong. Try again in a moment." }
+}
