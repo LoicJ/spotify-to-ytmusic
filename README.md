@@ -1,15 +1,17 @@
 # Spotify to YouTube Music
 
-Chrome extension that opens Spotify song and album links in YouTube Music.
+Chrome extension that opens Spotify songs, albums and playlists in YouTube Music.
 
 ## What it does
 
 - **Right-click a Spotify link** anywhere → "Open link in YouTube Music".
-- **On an `open.spotify.com` song or album page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
-- **Extension popup** → paste a link, or use the current tab when it is a Spotify song or album.
+- **On an `open.spotify.com` song, album or playlist page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
+- **Extension popup** → paste a link, or use the current tab when it is a Spotify page.
 
-Supported links: `open.spotify.com/track/…` and `/album/…` (with `intl-xx/` and `?si=`), `spotify:track:…`, `spotify:album:…`, `spotify.link/…` and `spoti.fi/…`.
-Playlists show a message for now.
+Supported links: `open.spotify.com/track/…`, `/album/…` and `/playlist/…` (with `intl-xx/` and `?si=`), `spotify:track:…` style URIs, `spotify.link/…` and `spoti.fi/…`.
+
+**Playlists** open a page of the extension that lists the songs. Each "Play" button opens the song in YouTube Music, always in the same tab.
+Spotify shares the first 100 songs of a playlist at most; the page says so when some are missing.
 
 ## How the match works
 
@@ -44,5 +46,5 @@ npm run zip                                 # package for the Chrome Web Store
 
 ## Next
 
-- Playlists: resolve each song, then show the list or build a YouTube Music queue.
+- Playlists: play the next song automatically, or build a YouTube Music queue.
 - Optional YouTube Data API v3 (free key) for a direct match without the search page.

@@ -1,20 +1,34 @@
 {
   "extName": { "message": "Spotify vers YouTube Music" },
-  "extDescription": { "message": "Ouvre les liens de chansons et d’albums Spotify dans YouTube Music." },
+  "extDescription": { "message": "Ouvre les chansons, albums et playlists Spotify dans YouTube Music." },
   "menuOpenLink": { "message": "Ouvrir le lien dans YouTube Music" },
   "menuOpenPage": { "message": "Ouvrir dans YouTube Music" },
   "pageButton": { "message": "Écouter sur YouTube Music" },
   "pageButtonLoading": { "message": "Recherche…" },
   "popupTitle": { "message": "Ouvrir de la musique Spotify dans YouTube Music" },
-  "popupLabel": { "message": "Lien de chanson ou d’album Spotify" },
+  "popupLabel": { "message": "Lien Spotify" },
   "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
   "popupSubmit": { "message": "Ouvrir dans YouTube Music" },
   "popupLoading": { "message": "Recherche dans YouTube Music…" },
   "searchNoMatch": { "message": "Pas de correspondance exacte. Choisis la chanson dans ces résultats." },
   "errorNotSpotify": { "message": "Ce n'est pas un lien Spotify." },
   "errorUnsupportedType": {
-    "message": "Seuls les chansons et les albums sont pris en charge pour l’instant (ce lien est de type $TYPE$).",
+    "message": "Ce type de lien Spotify n’est pas encore pris en charge ($TYPE$).",
     "placeholders": {"type": {"content": "$1"}}
   },
-  "errorGeneric": { "message": "Un problème est survenu. Réessaie dans un instant." }
+  "errorGeneric": { "message": "Un problème est survenu. Réessaie dans un instant." },
+  "playlistEyebrow": { "message": "Playlist Spotify" },
+  "playlistCount": {
+    "message": "$COUNT$ titres",
+    "placeholders": {"count": {"content": "$1"}}
+  },
+  "playlistTruncated": {
+    "message": "Spotify ne partage que les $SHOWN$ premiers titres sur $TOTAL$.",
+    "placeholders": {"shown": {"content": "$1"}, "total": {"content": "$2"}}
+  },
+  "playlistPlay": { "message": "Écouter" },
+  "playlistNowPlaying": { "message": "En cours" },
+  "playlistLoading": { "message": "Chargement de la playlist…" },
+  "playlistError": { "message": "Impossible de lire cette playlist. Elle est peut-être privée." },
+  "playlistOpenSpotify": { "message": "Ouvrir sur Spotify" }
 }

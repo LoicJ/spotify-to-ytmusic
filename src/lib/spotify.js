@@ -164,3 +164,52 @@ export async function fetchSpotifyMetadata(type, id, fetchImpl = fetch) {
 export function fetchTrackMetadata(id, fetchImpl = fetch) {
   return fetchSpotifyMetadata('track', id, fetchImpl);
 }
+
+/** Extracts a playlist's name and tracks from the Spotify embed player page (100 tracks at most). */
+export function parseEmbedPlaylist(html) {
+  const entity = embedEntity(html);
+  const title = entity?.name ?? entity?.title;
+  if (!title || !Array.isArray(entity.trackList)) return null;
+  const tracks = [];
+  for (const entry of entity.trackList) {
+    // Podcast episodes can sit in playlists too: only songs are kept.
+    const spotifyId = String(entry?.uri ?? '').match(/^spotify:track:([A-Za-z0-9]{22})$/)?.[1];
+    if (!spotifyId || !entry.title) continue;
+    const duration = Number(entry.duration);
+    tracks.push({
+      spotifyId,
+      title: entry.title,
+      artists: String(entry.subtitle ?? '').split(', ').map((a) => a.trim()).filter(Boolean),
+      durationSeconds: Number.isFinite(duration) && duration > 0 ? Math.round(duration / 1000) : null,
+    });
+  }
+  return { title, tracks };
+}
+
+/** Reads the total number of songs from a playlist page (music:song_count), or null. */
+export function parsePlaylistSongCount(html) {
+  const raw = metaContent(html, 'music:song_count');
+  const count = raw === null ? NaN : Number(raw);
+  return Number.isInteger(count) && count >= 0 ? count : null;
+}
+
+/**
+ * Reads a playlist: { title, tracks, totalTracks }. The embed page lists 100 tracks
+ * at most; totalTracks (from the main page, when available) tells if some are missing.
+ */
+export async function fetchPlaylist(id, fetchImpl = fetch) {
+  const get = async (url) => {
+    const response = await fetchImpl(url, { credentials: 'omit' });
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+    return response.text();
+  };
+  const [embed, page] = await Promise.allSettled([
+    get(`https://open.spotify.com/embed/playlist/${id}`),
+    get(`https://open.spotify.com/playlist/${id}`),
+  ]);
+  if (embed.status === 'rejected') throw embed.reason;
+  const playlist = parseEmbedPlaylist(embed.value);
+  if (!playlist) throw new Error('No playlist data found on the Spotify embed page');
+  const total = page.status === 'fulfilled' ? parsePlaylistSongCount(page.value) : null;
+  return { ...playlist, totalTracks: Math.max(total ?? 0, playlist.tracks.length) };
+}

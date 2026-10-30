@@ -1,10 +1,12 @@
 // Service worker: context menu entries and messages from the popup and content scripts.
 //
+// Playlists open the extension's playlist page, which sends 'play-track' for each song.
+//
 // Flow: read the Spotify track or album, open a YouTube Music search in a new tab and
 // remember what to look for in that tab. The search page script then sends the visible
 // results back, the best match is picked here, and the page opens it.
 
-import { prepareSpotifyLink, UnsupportedLinkError } from './lib/resolve.js';
+import { prepareSpotifyLink, prepareTrack, UnsupportedLinkError } from './lib/resolve.js';
 import { parseSpotifyLink } from './lib/spotify.js';
 import { albumUrl, parseAlbumRows, parseResultRows, watchUrl } from './lib/ytmusic.js';
 import { pickBestAlbum, pickBestMatch } from './lib/match.js';
@@ -67,16 +69,48 @@ async function prepareCached(link) {
 
 async function openInYouTubeMusic(link, sourceTab) {
   const prepared = await prepareCached(link);
+  if (prepared.type === 'playlist') {
+    // Playlists open the extension's own page, which lists the songs.
+    await chrome.tabs.create({
+      url: chrome.runtime.getURL(`src/playlist/playlist.html?id=${encodeURIComponent(prepared.spotifyId)}`),
+      index: sourceTab ? sourceTab.index + 1 : undefined,
+      openerTabId: sourceTab?.id,
+    });
+    return prepared;
+  }
+  return openPrepared(prepared, { sourceTab });
+}
+
+/** Opens the YouTube Music tab used by a playlist page, or a new one if it was closed. */
+async function playerTab(playlistTab, url) {
+  const key = `player:${playlistTab.id}`;
+  const tabId = await store.get(key);
+  if (tabId !== undefined) {
+    try {
+      return await chrome.tabs.update(tabId, { url, active: true });
+    } catch {
+      // The tab was closed: open a new one below.
+    }
+  }
+  const tab = await chrome.tabs.create({ url, index: playlistTab.index + 1, openerTabId: playlistTab.id });
+  await store.set(key, tab.id);
+  return tab;
+}
+
+/**
+ * Opens a prepared track or album: straight to the match when it is known,
+ * else on a YouTube Music search that the search page script finishes.
+ * With reuseTab, songs from a playlist page all play in the same tab.
+ */
+async function openPrepared(prepared, { sourceTab, reuseTab = false }) {
   const matchKey = `match:${prepared.type}:${prepared.spotifyId}`;
   const known = await store.get(matchKey);
-  const tab = await chrome.tabs.create({
-    url: known ? targetUrl(known) : prepared.searchUrl,
-    index: sourceTab ? sourceTab.index + 1 : undefined,
-    openerTabId: sourceTab?.id,
-  });
-  if (!known) {
-    await store.set(`pending:${tab.id}`, { type: prepared.type, matchKey, item: prepared.item, createdAt: Date.now() });
-  }
+  const url = known ? targetUrl(known) : prepared.searchUrl;
+  const tab = reuseTab
+    ? await playerTab(sourceTab, url)
+    : await chrome.tabs.create({ url, index: sourceTab ? sourceTab.index + 1 : undefined, openerTabId: sourceTab?.id });
+  if (known) await store.remove(`pending:${tab.id}`);
+  else await store.set(`pending:${tab.id}`, { type: prepared.type, matchKey, item: prepared.item, createdAt: Date.now() });
   return prepared;
 }
 
@@ -134,6 +168,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
 const handlers = {
   'open-in-ytmusic': (message, sender) => openInYouTubeMusic(message.link, sender.tab).then(() => ({ ok: true })),
+  'play-track': (message, sender) =>
+    openPrepared(prepareTrack(message.track), { sourceTab: sender.tab, reuseTab: true }).then(() => ({ ok: true })),
   'get-pending': (message, sender) => getPending(sender.tab?.id).then((pending) => ({ pending: Boolean(pending) })),
   'pick-match': (message, sender) => pickMatch(sender.tab?.id, message.rows),
 };

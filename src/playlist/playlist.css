@@ -1,0 +1,190 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ecf0ef;
+  --surface-active: #f4f9b2;
+  --text: #141414;
+  --muted: #4a4f4d;
+  --border: #d9d9d9;
+  --accent: #f4ff48;
+  --focus: #6fcdff;
+  --note-bg: #dbf4ff;
+  --error-bg: #ffe2d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --surface: #1e2120;
+    --surface-active: #2f3317;
+    --text: #f2f4f3;
+    --muted: #b5bbb8;
+    --border: #2e3231;
+    --note-bg: #16303d;
+    --error-bg: #4a2a1d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.45 Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+}
+
+.meta a {
+  color: inherit;
+}
+
+.note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--note-bg);
+  font-size: 14px;
+}
+
+.status {
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--text);
+}
+
+.tracks {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 2.5ch minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.track.current {
+  background: var(--surface-active);
+}
+
+.number,
+.duration {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  text-align: right;
+}
+
+.names {
+  min-width: 0;
+}
+
+.song,
+.artists {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.song {
+  font-weight: 600;
+}
+
+.artists {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #141414;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.play {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #141414;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.play:hover {
+  filter: brightness(0.95);
+}
+
+.play:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.play:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (max-width: 480px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .number,
+  .duration {
+    display: none;
+  }
+}

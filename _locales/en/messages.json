@@ -1,20 +1,34 @@
 {
   "extName": { "message": "Spotify to YouTube Music" },
-  "extDescription": { "message": "Open Spotify song and album links in YouTube Music." },
+  "extDescription": { "message": "Open Spotify songs, albums and playlists in YouTube Music." },
   "menuOpenLink": { "message": "Open link in YouTube Music" },
   "menuOpenPage": { "message": "Open in YouTube Music" },
   "pageButton": { "message": "Play on YouTube Music" },
   "pageButtonLoading": { "message": "Searching…" },
   "popupTitle": { "message": "Open Spotify music in YouTube Music" },
-  "popupLabel": { "message": "Spotify song or album link" },
+  "popupLabel": { "message": "Spotify link" },
   "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
   "popupSubmit": { "message": "Open in YouTube Music" },
   "popupLoading": { "message": "Searching YouTube Music…" },
   "searchNoMatch": { "message": "No exact match found. Pick the song from these results." },
   "errorNotSpotify": { "message": "This is not a Spotify link." },
   "errorUnsupportedType": {
-    "message": "Only songs and albums are supported for now (this link is a $TYPE$).",
+    "message": "This type of Spotify link is not supported yet ($TYPE$).",
     "placeholders": {"type": {"content": "$1"}}
   },
-  "errorGeneric": { "message": "Something went wrong. Try again in a moment." }
+  "errorGeneric": { "message": "Something went wrong. Try again in a moment." },
+  "playlistEyebrow": { "message": "Spotify playlist" },
+  "playlistCount": {
+    "message": "$COUNT$ songs",
+    "placeholders": {"count": {"content": "$1"}}
+  },
+  "playlistTruncated": {
+    "message": "Spotify only shares the first $SHOWN$ of $TOTAL$ songs.",
+    "placeholders": {"shown": {"content": "$1"}, "total": {"content": "$2"}}
+  },
+  "playlistPlay": { "message": "Play" },
+  "playlistNowPlaying": { "message": "Now playing" },
+  "playlistLoading": { "message": "Loading the playlist…" },
+  "playlistError": { "message": "Could not read this playlist. It may be private." },
+  "playlistOpenSpotify": { "message": "Open on Spotify" }
 }

@@ -2,11 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  fetchPlaylist,
   fetchSpotifyMetadata,
   fetchTrackMetadata,
   parseAlbumMetadata,
   parseEmbedAlbumMetadata,
   parseEmbedMetadata,
+  parseEmbedPlaylist,
+  parsePlaylistSongCount,
   parseSpotifyLink,
   parseTrackMetadata,
   resolveShortLink,
@@ -157,4 +160,49 @@ test('fetches album metadata from the album page', async () => {
   const album = await fetchSpotifyMetadata('album', '4m2880jivSbbyEGAKfITCa', fakeFetch);
   assert.equal(album.title, 'Random Access Memories');
   assert.deepEqual(urls, ['https://open.spotify.com/album/4m2880jivSbbyEGAKfITCa']);
+});
+
+const playlistEmbedHtml = `<script id="__NEXT_DATA__" type="application/json">${fixture('spotify-embed-playlist.json')}</script>`;
+
+test('reads a playlist name and songs from the embed page', () => {
+  const playlist = parseEmbedPlaylist(playlistEmbedHtml);
+  assert.equal(playlist.title, 'All Out 80s');
+  assert.equal(playlist.tracks.length, 3);
+  assert.deepEqual(playlist.tracks[1], {
+    spotifyId: '2WfaOiMkCvy7F5fcp2zZ8L',
+    title: 'Take on Me',
+    artists: ['a-ha'],
+    durationSeconds: 225,
+  });
+});
+
+test('skips podcast episodes in playlists', () => {
+  const data = { props: { pageProps: { state: { data: { entity: { name: 'Mix', trackList: [
+    { uri: 'spotify:episode:4rOoJ6Egrf8K2IrywzwOMk', title: 'Episode', subtitle: 'Show' },
+    { uri: 'spotify:track:2WfaOiMkCvy7F5fcp2zZ8L', title: 'Take on Me', subtitle: 'a-ha', duration: 225280 },
+  ] } } } } } };
+  const playlist = parseEmbedPlaylist(`<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(data)}</script>`);
+  assert.deepEqual(playlist.tracks.map((track) => track.title), ['Take on Me']);
+});
+
+test('reads the total song count of a playlist page', () => {
+  assert.equal(parsePlaylistSongCount('<meta name="music:song_count" content="150"/>'), 150);
+  assert.equal(parsePlaylistSongCount('<html></html>'), null);
+});
+
+test('fetches a playlist with its real total, even when the embed page is cut', async () => {
+  const fakeFetch = async (url) => ({
+    ok: true,
+    text: async () => (url.includes('/embed/') ? playlistEmbedHtml : '<meta name="music:song_count" content="150"/>'),
+  });
+  const playlist = await fetchPlaylist('37i9dQZF1DX4UtSsGT1Sbe', fakeFetch);
+  assert.equal(playlist.tracks.length, 3);
+  assert.equal(playlist.totalTracks, 150);
+});
+
+test('still lists a playlist when its main page fails', async () => {
+  const fakeFetch = async (url) =>
+    url.includes('/embed/') ? { ok: true, text: async () => playlistEmbedHtml } : { ok: false, status: 500, text: async () => '' };
+  const playlist = await fetchPlaylist('37i9dQZF1DX4UtSsGT1Sbe', fakeFetch);
+  assert.equal(playlist.totalTracks, 3);
 });

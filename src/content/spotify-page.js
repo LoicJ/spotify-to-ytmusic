@@ -1,9 +1,9 @@
-// Shows a "Play on YouTube Music" button on open.spotify.com song and album pages.
+// Shows a "Play on YouTube Music" button on open.spotify.com song, album and playlist pages.
 // Spotify is a single-page app, so the URL is checked again whenever it changes.
 
 (() => {
   const BUTTON_ID = 'stym-open-button';
-  const TRACK_PATH = /^\/(?:intl-[a-z-]+\/)?(?:track|album)\/[A-Za-z0-9]{22}/;
+  const TRACK_PATH = /^\/(?:intl-[a-z-]+\/)?(?:track|album|playlist)\/[A-Za-z0-9]{22}/;
 
   function createButton() {
     const button = document.createElement('button');

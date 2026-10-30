@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { prepareSpotifyLink, UnsupportedLinkError } from '../src/lib/resolve.js';
+import { prepareSpotifyLink, prepareTrack, UnsupportedLinkError } from '../src/lib/resolve.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 
@@ -38,11 +38,23 @@ test('follows short links', async () => {
   assert.equal(result.spotifyId, '4cOdK2wGLETKBW3PvgPWqT');
 });
 
-test('rejects playlists for now', async () => {
-  await assert.rejects(
-    prepareSpotifyLink('https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M', { fetchImpl: fakeFetch }),
-    (error) => error instanceof UnsupportedLinkError && error.type === 'playlist',
-  );
+test('passes playlists on to the playlist page without fetching them', async () => {
+  const result = await prepareSpotifyLink('https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=1', { fetchImpl: fakeFetch });
+  assert.deepEqual(result, { type: 'playlist', spotifyId: '37i9dQZF1DXcBWIGoYBM5M' });
+});
+
+test('rejects artists and podcasts', async () => {
+  for (const link of ['https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt', 'https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk']) {
+    await assert.rejects(prepareSpotifyLink(link, { fetchImpl: fakeFetch }), UnsupportedLinkError, link);
+  }
+});
+
+test('prepares a track read from a playlist', () => {
+  const result = prepareTrack({ spotifyId: '2WfaOiMkCvy7F5fcp2zZ8L', title: 'Take on Me', artists: ['a-ha'], durationSeconds: 225 });
+  assert.equal(result.type, 'track');
+  assert.equal(result.spotifyId, '2WfaOiMkCvy7F5fcp2zZ8L');
+  assert.deepEqual(result.item, { title: 'Take on Me', artists: ['a-ha'], durationSeconds: 225 });
+  assert.equal(result.searchUrl, 'https://music.youtube.com/search?q=a-ha%20Take%20on%20Me');
 });
 
 test('rejects links that are not Spotify', async () => {
