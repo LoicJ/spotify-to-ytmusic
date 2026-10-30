@@ -9,6 +9,7 @@
   --focus: #6fcdff;
   --note-bg: #dbf4ff;
   --error-bg: #ffe2d6;
+  --ok-bg: #e4f5d0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +22,7 @@
     --border: #2e3231;
     --note-bg: #16303d;
     --error-bg: #4a2a1d;
+    --ok-bg: #26361a;
   }
 }
 
@@ -72,6 +74,96 @@ h1 {
   border-radius: 10px;
   background: var(--note-bg);
   font-size: 14px;
+}
+
+.save-box {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 16px;
+}
+
+.save {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.save:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.save-status:empty {
+  display: none;
+}
+
+.save-status {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.save-status.ok {
+  background: var(--ok-bg);
+}
+
+.save-status.error {
+  background: var(--error-bg);
+}
+
+.save-status p {
+  margin: 0;
+}
+
+.save-status progress {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--text);
+}
+
+.save-status a,
+.save-status button {
+  margin-top: 8px;
+}
+
+.save-status .link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.save-status a {
+  display: inline-block;
+  font-weight: 600;
+  color: inherit;
+}
+
+.save-status details {
+  margin-top: 8px;
+}
+
+.save-status ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
 }
 
 .status {

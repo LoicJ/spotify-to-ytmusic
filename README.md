@@ -13,6 +13,19 @@ Supported links: `open.spotify.com/track/…`, `/album/…` and `/playlist/…` 
 **Playlists** open a page of the extension that lists the songs. Each "Play" button opens the song in YouTube Music, always in the same tab.
 Spotify shares the first 100 songs of a playlist at most; the page says so when some are missing.
 
+**Save a playlist to YouTube Music**: the playlist page has a "Save to YouTube Music" button. It finds each song with a YouTube Music search in a small separate window, then creates a private playlist in your library with the YouTube Data API v3. Songs not found are listed at the end.
+
+## YouTube setup (once, to save playlists)
+
+Saving needs your own Google OAuth client. Its ID is stored in the browser (`chrome.storage.local`), never in this repo.
+
+1. Open the extension settings (popup → Settings, or the playlist page when it asks).
+2. Follow the tutorial on that page (6 steps with screenshots): Google Cloud project, YouTube Data API v3, Google Auth Platform with an External audience and your account as a test user, then an OAuth client of type **Web application**.
+3. As the authorized redirect URI, use the one shown on the settings page (`https://<extension-id>.chromiumapp.org/`). The unpacked extension ID depends on the folder path: if you move the folder, add the new URI.
+4. Paste the client ID, save, then **Test sign-in**.
+
+Quota: 10,000 units a day. Each song added costs 50 units, so a 100-song playlist uses about 5,000.
+
 ## How the match works
 
 1. Read title, artists and duration (song) or year (album) from the public Spotify page, or from its embed player page. No Spotify API key needed.
@@ -46,5 +59,4 @@ npm run zip                                 # package for the Chrome Web Store
 
 ## Next
 
-- Playlists: play the next song automatically, or build a YouTube Music queue.
-- Optional YouTube Data API v3 (free key) for a direct match without the search page.
+- Play the next song automatically on the playlist page.

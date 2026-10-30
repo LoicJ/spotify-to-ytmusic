@@ -1,34 +1,326 @@
 {
-  "extName": { "message": "Spotify vers YouTube Music" },
-  "extDescription": { "message": "Ouvre les chansons, albums et playlists Spotify dans YouTube Music." },
-  "menuOpenLink": { "message": "Ouvrir le lien dans YouTube Music" },
-  "menuOpenPage": { "message": "Ouvrir dans YouTube Music" },
-  "pageButton": { "message": "Écouter sur YouTube Music" },
-  "pageButtonLoading": { "message": "Recherche…" },
-  "popupTitle": { "message": "Ouvrir de la musique Spotify dans YouTube Music" },
-  "popupLabel": { "message": "Lien Spotify" },
-  "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
-  "popupSubmit": { "message": "Ouvrir dans YouTube Music" },
-  "popupLoading": { "message": "Recherche dans YouTube Music…" },
-  "searchNoMatch": { "message": "Pas de correspondance exacte. Choisis la chanson dans ces résultats." },
-  "errorNotSpotify": { "message": "Ce n'est pas un lien Spotify." },
+  "extName": {
+    "message": "Spotify vers YouTube Music"
+  },
+  "extDescription": {
+    "message": "Ouvre les chansons, albums et playlists Spotify dans YouTube Music."
+  },
+  "menuOpenLink": {
+    "message": "Ouvrir le lien dans YouTube Music"
+  },
+  "menuOpenPage": {
+    "message": "Ouvrir dans YouTube Music"
+  },
+  "pageButton": {
+    "message": "Écouter sur YouTube Music"
+  },
+  "pageButtonLoading": {
+    "message": "Recherche…"
+  },
+  "popupTitle": {
+    "message": "Ouvrir de la musique Spotify dans YouTube Music"
+  },
+  "popupLabel": {
+    "message": "Lien Spotify"
+  },
+  "popupPlaceholder": {
+    "message": "https://open.spotify.com/track/…"
+  },
+  "popupSubmit": {
+    "message": "Ouvrir dans YouTube Music"
+  },
+  "popupLoading": {
+    "message": "Recherche dans YouTube Music…"
+  },
+  "searchNoMatch": {
+    "message": "Pas de correspondance exacte. Choisis la chanson dans ces résultats."
+  },
+  "errorNotSpotify": {
+    "message": "Ce n'est pas un lien Spotify."
+  },
   "errorUnsupportedType": {
     "message": "Ce type de lien Spotify n’est pas encore pris en charge ($TYPE$).",
-    "placeholders": {"type": {"content": "$1"}}
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
   },
-  "errorGeneric": { "message": "Un problème est survenu. Réessaie dans un instant." },
-  "playlistEyebrow": { "message": "Playlist Spotify" },
+  "errorGeneric": {
+    "message": "Un problème est survenu. Réessaie dans un instant."
+  },
+  "playlistEyebrow": {
+    "message": "Playlist Spotify"
+  },
   "playlistCount": {
     "message": "$COUNT$ titres",
-    "placeholders": {"count": {"content": "$1"}}
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "playlistTruncated": {
     "message": "Spotify ne partage que les $SHOWN$ premiers titres sur $TOTAL$.",
-    "placeholders": {"shown": {"content": "$1"}, "total": {"content": "$2"}}
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
-  "playlistPlay": { "message": "Écouter" },
-  "playlistNowPlaying": { "message": "En cours" },
-  "playlistLoading": { "message": "Chargement de la playlist…" },
-  "playlistError": { "message": "Impossible de lire cette playlist. Elle est peut-être privée." },
-  "playlistOpenSpotify": { "message": "Ouvrir sur Spotify" }
+  "playlistPlay": {
+    "message": "Écouter"
+  },
+  "playlistNowPlaying": {
+    "message": "En cours"
+  },
+  "playlistLoading": {
+    "message": "Chargement de la playlist…"
+  },
+  "playlistError": {
+    "message": "Impossible de lire cette playlist. Elle est peut-être privée."
+  },
+  "playlistOpenSpotify": {
+    "message": "Ouvrir sur Spotify"
+  },
+  "popupSettings": {
+    "message": "Réglages"
+  },
+  "playlistSave": {
+    "message": "Enregistrer dans YouTube Music"
+  },
+  "settingsTitle": {
+    "message": "Réglages YouTube"
+  },
+  "settingsIntro": {
+    "message": "Pour enregistrer des playlists dans ta bibliothèque YouTube Music, l’extension se connecte à Google avec ton propre ID client OAuth. Crée-le une seule fois, gratuitement, avec le tutoriel ci-dessous."
+  },
+  "settingsCopy": {
+    "message": "Copier"
+  },
+  "settingsCopied": {
+    "message": "Copié"
+  },
+  "settingsClientIdLabel": {
+    "message": "ID client OAuth"
+  },
+  "settingsStorageNote": {
+    "message": "Gardé dans ce navigateur uniquement, jamais dans le code de l’extension. Vide le champ et enregistre pour le supprimer."
+  },
+  "settingsSave": {
+    "message": "Enregistrer"
+  },
+  "settingsSaved": {
+    "message": "Enregistré."
+  },
+  "settingsRemoved": {
+    "message": "ID client supprimé."
+  },
+  "settingsInvalid": {
+    "message": "Ça ne ressemble pas à un ID client. Il se termine par .apps.googleusercontent.com."
+  },
+  "settingsTest": {
+    "message": "Tester la connexion"
+  },
+  "settingsTesting": {
+    "message": "Connexion…"
+  },
+  "settingsTestOk": {
+    "message": "Connecté. Chaîne YouTube : $CHANNEL$.",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsTestFailed": {
+    "message": "La connexion a échoué. Vérifie l’ID client, l’URI de redirection et l’utilisateur test."
+  },
+  "settingsSignOut": {
+    "message": "Se déconnecter"
+  },
+  "settingsSignedOut": {
+    "message": "Déconnecté."
+  },
+  "saveSignIn": {
+    "message": "Connexion à Google…"
+  },
+  "saveSearching": {
+    "message": "Recherche des titres sur YouTube Music : $DONE$ sur $TOTAL$. Laisse la petite fenêtre de recherche ouverte.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveAdding": {
+    "message": "Ajout des titres à ta playlist : $DONE$ sur $TOTAL$.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveDone": {
+    "message": "$ADDED$ titres sur $TOTAL$ enregistrés dans une playlist privée.",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveOpen": {
+    "message": "Ouvrir dans YouTube Music"
+  },
+  "saveMissingTitle": {
+    "message": "Titres non ajoutés ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveQuota": {
+    "message": "La limite quotidienne de YouTube est atteinte, les autres titres n’ont pas été ajoutés."
+  },
+  "saveSetupNeeded": {
+    "message": "Configure d’abord ton client OAuth Google."
+  },
+  "saveOpenSettings": {
+    "message": "Ouvrir les réglages"
+  },
+  "saveAuthFailed": {
+    "message": "La connexion à Google a échoué ou a été annulée."
+  },
+  "saveNoChannel": {
+    "message": "Ce compte Google n’a pas encore de chaîne YouTube. Crée-la sur YouTube, puis réessaie."
+  },
+  "saveNoneFound": {
+    "message": "Aucun titre trouvé sur YouTube Music, donc aucune playlist créée."
+  },
+  "savePlaylistDescription": {
+    "message": "Importée depuis Spotify : $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "tutorialTitle": {
+    "message": "Tutoriel : obtenir ton ID client OAuth"
+  },
+  "tutorialDuration": {
+    "message": "6 étapes, environ 5 minutes"
+  },
+  "tutorialOpenPage": {
+    "message": "Ouvrir cette page"
+  },
+  "tutorialStep1Title": {
+    "message": "Créer un projet Google Cloud"
+  },
+  "tutorialStep1Text": {
+    "message": "Connecte-toi avec le compte Google de ton YouTube Music. Nomme le projet, par exemple « Spotify to YouTube Music », puis clique sur Créer."
+  },
+  "tutorialStep1Alt": {
+    "message": "Formulaire « Nouveau projet » de Google Cloud, avec le nom du projet rempli et le bouton Créer."
+  },
+  "tutorialStep2Title": {
+    "message": "Activer l’API YouTube Data v3"
+  },
+  "tutorialStep2Text": {
+    "message": "Vérifie que ton nouveau projet est sélectionné en haut, puis clique sur Activer."
+  },
+  "tutorialStep2Alt": {
+    "message": "Page de l’API YouTube Data v3 dans Google Cloud, avec le bouton Activer."
+  },
+  "tutorialStep3Title": {
+    "message": "Configurer l’écran de consentement"
+  },
+  "tutorialStep3Text": {
+    "message": "Dans Google Auth Platform, clique sur Premiers pas et remplis les 4 parties :"
+  },
+  "tutorialStep3Name": {
+    "message": "Informations sur l’application : un nom au choix, et ton e-mail comme adresse d’assistance."
+  },
+  "tutorialStep3Audience": {
+    "message": "Cible : Externe."
+  },
+  "tutorialStep3Contact": {
+    "message": "Coordonnées : ton e-mail."
+  },
+  "tutorialStep3Finish": {
+    "message": "Terminer : accepte le règlement sur les données utilisateur des services d’API Google, puis clique sur Créer."
+  },
+  "tutorialStep3Alt": {
+    "message": "Formulaire de configuration de Google Auth Platform et ses 4 parties : Informations sur l’application, Cible, Coordonnées, Terminer."
+  },
+  "tutorialStep4Title": {
+    "message": "T’ajouter comme utilisateur test"
+  },
+  "tutorialStep4Text": {
+    "message": "L’application reste en mode test : seuls les utilisateurs test peuvent se connecter. Dans Audience, sous Utilisateurs test, clique sur Add users et saisis ton e-mail."
+  },
+  "tutorialMockTestUsers": {
+    "message": "Utilisateurs test"
+  },
+  "tutorialMockAddUsers": {
+    "message": "+ Add users"
+  },
+  "tutorialMockYourEmail": {
+    "message": "ton.email@gmail.com"
+  },
+  "tutorialStep5Title": {
+    "message": "Créer le client OAuth"
+  },
+  "tutorialStep5Text": {
+    "message": "Dans Clients, clique sur Créer un client :"
+  },
+  "tutorialStep5Type": {
+    "message": "Type d’application : Application Web."
+  },
+  "tutorialStep5Uri": {
+    "message": "URI de redirection autorisés : clique sur Ajouter un URI et colle cette adresse, puis clique sur Créer."
+  },
+  "tutorialMockCreateClient": {
+    "message": "Créer un ID client OAuth"
+  },
+  "tutorialMockAppType": {
+    "message": "Type d’application"
+  },
+  "tutorialMockWebApp": {
+    "message": "Application Web"
+  },
+  "tutorialMockRedirectUris": {
+    "message": "URI de redirection autorisés"
+  },
+  "tutorialMockCreate": {
+    "message": "Créer"
+  },
+  "tutorialStep6Title": {
+    "message": "Copier l’ID client"
+  },
+  "tutorialStep6Text": {
+    "message": "Google affiche le nouveau client. Copie l’ID client, qui se termine par .apps.googleusercontent.com, et colle-le dans le champ en haut de cette page. Le code secret n’est pas utile."
+  },
+  "tutorialMockClientCreated": {
+    "message": "Client OAuth créé"
+  },
+  "tutorialMockClientId": {
+    "message": "ID client"
+  },
+  "tutorialLanguageNote": {
+    "message": "Les captures montrent Google Cloud en français. Les étapes 4 à 6 sont des schémas simplifiés."
+  }
 }

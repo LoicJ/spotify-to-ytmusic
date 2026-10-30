@@ -103,3 +103,16 @@ button:disabled {
 #status:empty {
   display: none;
 }
+
+.settings {
+  margin-top: 12px;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}

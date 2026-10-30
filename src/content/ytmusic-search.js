@@ -82,7 +82,9 @@
     setTimeout(() => notice.remove(), 6000);
   }
 
-  const { target } = (await send({ type: 'pick-match', rows: await waitForRows() })) ?? {};
+  const { target, silent } = (await send({ type: 'pick-match', rows: await waitForRows() })) ?? {};
+  // Silent: the search was made to save a playlist, nothing to open here.
+  if (silent) return;
   if (!target) {
     showNotice(chrome.i18n.getMessage('searchNoMatch'));
     return;

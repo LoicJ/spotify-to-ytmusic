@@ -1,34 +1,326 @@
 {
-  "extName": { "message": "Spotify to YouTube Music" },
-  "extDescription": { "message": "Open Spotify songs, albums and playlists in YouTube Music." },
-  "menuOpenLink": { "message": "Open link in YouTube Music" },
-  "menuOpenPage": { "message": "Open in YouTube Music" },
-  "pageButton": { "message": "Play on YouTube Music" },
-  "pageButtonLoading": { "message": "Searching…" },
-  "popupTitle": { "message": "Open Spotify music in YouTube Music" },
-  "popupLabel": { "message": "Spotify link" },
-  "popupPlaceholder": { "message": "https://open.spotify.com/track/…" },
-  "popupSubmit": { "message": "Open in YouTube Music" },
-  "popupLoading": { "message": "Searching YouTube Music…" },
-  "searchNoMatch": { "message": "No exact match found. Pick the song from these results." },
-  "errorNotSpotify": { "message": "This is not a Spotify link." },
+  "extName": {
+    "message": "Spotify to YouTube Music"
+  },
+  "extDescription": {
+    "message": "Open Spotify songs, albums and playlists in YouTube Music."
+  },
+  "menuOpenLink": {
+    "message": "Open link in YouTube Music"
+  },
+  "menuOpenPage": {
+    "message": "Open in YouTube Music"
+  },
+  "pageButton": {
+    "message": "Play on YouTube Music"
+  },
+  "pageButtonLoading": {
+    "message": "Searching…"
+  },
+  "popupTitle": {
+    "message": "Open Spotify music in YouTube Music"
+  },
+  "popupLabel": {
+    "message": "Spotify link"
+  },
+  "popupPlaceholder": {
+    "message": "https://open.spotify.com/track/…"
+  },
+  "popupSubmit": {
+    "message": "Open in YouTube Music"
+  },
+  "popupLoading": {
+    "message": "Searching YouTube Music…"
+  },
+  "searchNoMatch": {
+    "message": "No exact match found. Pick the song from these results."
+  },
+  "errorNotSpotify": {
+    "message": "This is not a Spotify link."
+  },
   "errorUnsupportedType": {
     "message": "This type of Spotify link is not supported yet ($TYPE$).",
-    "placeholders": {"type": {"content": "$1"}}
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
   },
-  "errorGeneric": { "message": "Something went wrong. Try again in a moment." },
-  "playlistEyebrow": { "message": "Spotify playlist" },
+  "errorGeneric": {
+    "message": "Something went wrong. Try again in a moment."
+  },
+  "playlistEyebrow": {
+    "message": "Spotify playlist"
+  },
   "playlistCount": {
     "message": "$COUNT$ songs",
-    "placeholders": {"count": {"content": "$1"}}
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "playlistTruncated": {
     "message": "Spotify only shares the first $SHOWN$ of $TOTAL$ songs.",
-    "placeholders": {"shown": {"content": "$1"}, "total": {"content": "$2"}}
+    "placeholders": {
+      "shown": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
   },
-  "playlistPlay": { "message": "Play" },
-  "playlistNowPlaying": { "message": "Now playing" },
-  "playlistLoading": { "message": "Loading the playlist…" },
-  "playlistError": { "message": "Could not read this playlist. It may be private." },
-  "playlistOpenSpotify": { "message": "Open on Spotify" }
+  "playlistPlay": {
+    "message": "Play"
+  },
+  "playlistNowPlaying": {
+    "message": "Now playing"
+  },
+  "playlistLoading": {
+    "message": "Loading the playlist…"
+  },
+  "playlistError": {
+    "message": "Could not read this playlist. It may be private."
+  },
+  "playlistOpenSpotify": {
+    "message": "Open on Spotify"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "playlistSave": {
+    "message": "Save to YouTube Music"
+  },
+  "settingsTitle": {
+    "message": "YouTube settings"
+  },
+  "settingsIntro": {
+    "message": "To save playlists to your YouTube Music library, the extension signs in to Google with your own OAuth client ID. Create it once, for free, with the tutorial below."
+  },
+  "settingsCopy": {
+    "message": "Copy"
+  },
+  "settingsCopied": {
+    "message": "Copied"
+  },
+  "settingsClientIdLabel": {
+    "message": "OAuth client ID"
+  },
+  "settingsStorageNote": {
+    "message": "Stored in this browser only, never in the extension's code. Leave empty and save to remove it."
+  },
+  "settingsSave": {
+    "message": "Save"
+  },
+  "settingsSaved": {
+    "message": "Saved."
+  },
+  "settingsRemoved": {
+    "message": "Client ID removed."
+  },
+  "settingsInvalid": {
+    "message": "This does not look like a client ID. It ends with .apps.googleusercontent.com."
+  },
+  "settingsTest": {
+    "message": "Test sign-in"
+  },
+  "settingsTesting": {
+    "message": "Signing in…"
+  },
+  "settingsTestOk": {
+    "message": "Signed in. YouTube channel: $CHANNEL$.",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "settingsTestFailed": {
+    "message": "Sign-in failed. Check the client ID, the redirect URI and the test user."
+  },
+  "settingsSignOut": {
+    "message": "Sign out"
+  },
+  "settingsSignedOut": {
+    "message": "Signed out."
+  },
+  "saveSignIn": {
+    "message": "Signing in to Google…"
+  },
+  "saveSearching": {
+    "message": "Finding the songs on YouTube Music: $DONE$ of $TOTAL$. Leave the small search window open.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveAdding": {
+    "message": "Adding the songs to your playlist: $DONE$ of $TOTAL$.",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveDone": {
+    "message": "Saved $ADDED$ of $TOTAL$ songs to a private playlist.",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "saveOpen": {
+    "message": "Open in YouTube Music"
+  },
+  "saveMissingTitle": {
+    "message": "Songs not added ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveQuota": {
+    "message": "YouTube's daily limit was reached, so the other songs were not added."
+  },
+  "saveSetupNeeded": {
+    "message": "Set up your Google OAuth client first."
+  },
+  "saveOpenSettings": {
+    "message": "Open settings"
+  },
+  "saveAuthFailed": {
+    "message": "Google sign-in failed or was cancelled."
+  },
+  "saveNoChannel": {
+    "message": "This Google account has no YouTube channel yet. Create one on YouTube, then try again."
+  },
+  "saveNoneFound": {
+    "message": "No song was found on YouTube Music, so no playlist was created."
+  },
+  "savePlaylistDescription": {
+    "message": "Imported from Spotify: $URL$",
+    "placeholders": {
+      "url": {
+        "content": "$1"
+      }
+    }
+  },
+  "tutorialTitle": {
+    "message": "Tutorial: get your OAuth client ID"
+  },
+  "tutorialDuration": {
+    "message": "6 steps, about 5 minutes"
+  },
+  "tutorialOpenPage": {
+    "message": "Open this page"
+  },
+  "tutorialStep1Title": {
+    "message": "Create a Google Cloud project"
+  },
+  "tutorialStep1Text": {
+    "message": "Sign in with the Google account of your YouTube Music. Name the project, for example “Spotify to YouTube Music”, then click Create."
+  },
+  "tutorialStep1Alt": {
+    "message": "Google Cloud “New project” form, with the project name filled in and the Create button."
+  },
+  "tutorialStep2Title": {
+    "message": "Enable the YouTube Data API v3"
+  },
+  "tutorialStep2Text": {
+    "message": "Check that your new project is selected at the top, then click Enable."
+  },
+  "tutorialStep2Alt": {
+    "message": "YouTube Data API v3 page in Google Cloud, with the Enable button."
+  },
+  "tutorialStep3Title": {
+    "message": "Set up the consent screen"
+  },
+  "tutorialStep3Text": {
+    "message": "In Google Auth Platform, click Get started and fill in the 4 parts:"
+  },
+  "tutorialStep3Name": {
+    "message": "App information: any name, and your email as the support email."
+  },
+  "tutorialStep3Audience": {
+    "message": "Audience: External."
+  },
+  "tutorialStep3Contact": {
+    "message": "Contact information: your email."
+  },
+  "tutorialStep3Finish": {
+    "message": "Finish: accept the Google API Services User Data Policy, then click Create."
+  },
+  "tutorialStep3Alt": {
+    "message": "Google Auth Platform setup form with its 4 parts: App information, Audience, Contact information, Finish."
+  },
+  "tutorialStep4Title": {
+    "message": "Add yourself as a test user"
+  },
+  "tutorialStep4Text": {
+    "message": "The app stays in testing mode: only test users can sign in. In Audience, under Test users, click Add users and enter your email."
+  },
+  "tutorialMockTestUsers": {
+    "message": "Test users"
+  },
+  "tutorialMockAddUsers": {
+    "message": "+ Add users"
+  },
+  "tutorialMockYourEmail": {
+    "message": "your.email@gmail.com"
+  },
+  "tutorialStep5Title": {
+    "message": "Create the OAuth client"
+  },
+  "tutorialStep5Text": {
+    "message": "In Clients, click Create client:"
+  },
+  "tutorialStep5Type": {
+    "message": "Application type: Web application."
+  },
+  "tutorialStep5Uri": {
+    "message": "Authorized redirect URIs: click Add URI and paste this address, then click Create."
+  },
+  "tutorialMockCreateClient": {
+    "message": "Create OAuth client ID"
+  },
+  "tutorialMockAppType": {
+    "message": "Application type"
+  },
+  "tutorialMockWebApp": {
+    "message": "Web application"
+  },
+  "tutorialMockRedirectUris": {
+    "message": "Authorized redirect URIs"
+  },
+  "tutorialMockCreate": {
+    "message": "Create"
+  },
+  "tutorialStep6Title": {
+    "message": "Copy the client ID"
+  },
+  "tutorialStep6Text": {
+    "message": "Google shows the new client. Copy the client ID, which ends with .apps.googleusercontent.com, and paste it in the field at the top of this page. The client secret is not needed."
+  },
+  "tutorialMockClientCreated": {
+    "message": "OAuth client created"
+  },
+  "tutorialMockClientId": {
+    "message": "Client ID"
+  },
+  "tutorialLanguageNote": {
+    "message": "Screenshots show Google Cloud in French; the buttons are in the same places in other languages. Steps 4 to 6 are simplified drawings."
+  }
 }

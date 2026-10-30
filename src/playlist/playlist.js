@@ -9,6 +9,9 @@ const metaEl = document.getElementById('meta');
 const noteEl = document.getElementById('note');
 const statusEl = document.getElementById('status');
 const listEl = document.getElementById('tracks');
+const saveBox = document.getElementById('save-box');
+const saveButton = document.getElementById('save');
+const saveStatus = document.getElementById('save-status');
 
 for (const element of document.querySelectorAll('[data-i18n]')) {
   element.textContent = t(element.dataset.i18n);
@@ -78,6 +81,89 @@ function trackRow(track, index) {
   return row;
 }
 
+/** Fills the save status box: a line of text, plus optional progress and extra nodes. */
+function showSave({ text, kind = '', progress, extra = [] }) {
+  const line = document.createElement('p');
+  line.textContent = text;
+  const nodes = [line];
+  if (progress) {
+    const bar = document.createElement('progress');
+    bar.max = progress.total;
+    bar.value = progress.done;
+    nodes.push(bar);
+  }
+  saveStatus.className = `save-status ${kind}`;
+  saveStatus.replaceChildren(...nodes, ...extra);
+}
+
+function settingsButton() {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'link-button';
+  button.textContent = t('saveOpenSettings');
+  button.addEventListener('click', () => chrome.runtime.openOptionsPage());
+  return button;
+}
+
+function missingList(tracks) {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = t('saveMissingTitle', [String(tracks.length)]);
+  const list = document.createElement('ul');
+  for (const track of tracks) {
+    const item = document.createElement('li');
+    item.textContent = `${track.title} — ${track.artists.join(', ')}`;
+    list.append(item);
+  }
+  details.append(summary, list);
+  return details;
+}
+
+function onSaveProgress(message) {
+  const count = (done, total) => [String(done), String(total)];
+  if (message.phase === 'auth') showSave({ text: t('saveSignIn') });
+  else if (message.phase === 'search') {
+    showSave({ text: t('saveSearching', count(message.done, message.total)), progress: message });
+  } else if (message.phase === 'add') {
+    showSave({ text: t('saveAdding', count(message.done, message.total)), progress: message });
+  } else if (message.phase === 'done') {
+    const open = document.createElement('a');
+    open.href = message.url;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.textContent = t('saveOpen');
+    const extra = [open];
+    if (message.missing.length > 0) extra.push(missingList(message.missing));
+    const text = t('saveDone', count(message.added, message.total)) + (message.quotaReached ? ` ${t('saveQuota')}` : '');
+    showSave({ text, kind: 'ok', extra });
+  } else if (message.phase === 'error') {
+    const extra = message.errorKey === 'saveSetupNeeded' ? [settingsButton()] : [];
+    showSave({ text: t(message.errorKey), kind: 'error', extra });
+  }
+}
+
+/** Saves the playlist through the service worker; the port stays open until the save ends. */
+function savePlaylist(spotifyId, playlist) {
+  saveButton.disabled = true;
+  const port = chrome.runtime.connect({ name: 'save-playlist' });
+  // Pings keep the service worker awake during a long save.
+  const ping = setInterval(() => port.postMessage({ type: 'ping' }), 20000);
+  const finish = () => {
+    clearInterval(ping);
+    saveButton.disabled = false;
+    port.disconnect();
+  };
+  port.onMessage.addListener((message) => {
+    onSaveProgress(message);
+    if (message.phase === 'done' || message.phase === 'error') finish();
+  });
+  port.onDisconnect.addListener(() => {
+    clearInterval(ping);
+    saveButton.disabled = false;
+  });
+  port.postMessage({ type: 'save', spotifyId, title: playlist.title, tracks: playlist.tracks });
+}
+
 async function load() {
   const id = new URLSearchParams(location.search).get('id') ?? '';
   if (!/^[A-Za-z0-9]{22}$/.test(id)) {
@@ -102,6 +188,8 @@ async function load() {
       noteEl.hidden = false;
     }
     listEl.append(...playlist.tracks.map(trackRow));
+    saveBox.hidden = false;
+    saveButton.addEventListener('click', () => savePlaylist(id, playlist));
   } catch (error) {
     console.warn('Could not load the playlist', error);
     showError(t('playlistError'));

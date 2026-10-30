@@ -11,6 +11,7 @@ for (const element of document.querySelectorAll('[data-i18n]')) {
   element.textContent = chrome.i18n.getMessage(element.dataset.i18n);
 }
 input.placeholder = chrome.i18n.getMessage('popupPlaceholder');
+document.getElementById('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
 function showStatus(text, isError = false) {
   status.textContent = text;

@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotify to YouTube Music</title>
+    <link rel="icon" href="../../icons/icon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow" data-i18n="extName"></p>
+      <h1 data-i18n="settingsTitle"></h1>
+      <p class="intro" data-i18n="settingsIntro"></p>
+
+      <form id="form" class="card" novalidate>
+        <label for="client-id" data-i18n="settingsClientIdLabel"></label>
+        <input id="client-id" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-abc.apps.googleusercontent.com" />
+        <p class="hint" data-i18n="settingsStorageNote"></p>
+        <div class="actions">
+          <button id="save" type="submit" data-i18n="settingsSave"></button>
+          <button id="test" type="button" class="secondary" data-i18n="settingsTest"></button>
+          <button id="sign-out" type="button" class="secondary" data-i18n="settingsSignOut"></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <details id="tutorial" class="tutorial">
+        <summary>
+          <span class="summary-title" data-i18n="tutorialTitle"></span>
+          <span class="summary-meta" data-i18n="tutorialDuration"></span>
+        </summary>
+
+        <ol class="steps">
+          <li class="step">
+            <h2 data-i18n="tutorialStep1Title"></h2>
+            <p>
+              <span data-i18n="tutorialStep1Text"></span>
+              <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener" data-i18n="tutorialOpenPage"></a>
+            </p>
+            <img src="tutorial/1-project.png" width="1000" height="411" alt="" data-i18n-alt="tutorialStep1Alt" />
+          </li>
+
+          <li class="step">
+            <h2 data-i18n="tutorialStep2Title"></h2>
+            <p>
+              <span data-i18n="tutorialStep2Text"></span>
+              <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" data-i18n="tutorialOpenPage"></a>
+            </p>
+            <img src="tutorial/2-api.png" width="1000" height="370" alt="" data-i18n-alt="tutorialStep2Alt" />
+          </li>
+
+          <li class="step">
+            <h2 data-i18n="tutorialStep3Title"></h2>
+            <p>
+              <span data-i18n="tutorialStep3Text"></span>
+              <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener" data-i18n="tutorialOpenPage"></a>
+            </p>
+            <ul class="fields">
+              <li data-i18n="tutorialStep3Name"></li>
+              <li data-i18n="tutorialStep3Audience"></li>
+              <li data-i18n="tutorialStep3Contact"></li>
+              <li data-i18n="tutorialStep3Finish"></li>
+            </ul>
+            <img src="tutorial/3-consent.png" width="1000" height="579" alt="" data-i18n-alt="tutorialStep3Alt" />
+          </li>
+
+          <li class="step">
+            <h2 data-i18n="tutorialStep4Title"></h2>
+            <p>
+              <span data-i18n="tutorialStep4Text"></span>
+              <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener" data-i18n="tutorialOpenPage"></a>
+            </p>
+            <div class="mock" aria-hidden="true">
+              <p class="mock-title" data-i18n="tutorialMockTestUsers"></p>
+              <span class="mock-button" data-i18n="tutorialMockAddUsers"></span>
+              <span class="mock-field" data-i18n="tutorialMockYourEmail"></span>
+            </div>
+          </li>
+
+          <li class="step">
+            <h2 data-i18n="tutorialStep5Title"></h2>
+            <p>
+              <span data-i18n="tutorialStep5Text"></span>
+              <a href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener" data-i18n="tutorialOpenPage"></a>
+            </p>
+            <ul class="fields">
+              <li data-i18n="tutorialStep5Type"></li>
+              <li data-i18n="tutorialStep5Uri"></li>
+            </ul>
+            <span class="copy-row">
+              <code id="redirect-uri"></code>
+              <button id="copy" type="button" class="secondary" data-i18n="settingsCopy"></button>
+            </span>
+            <div class="mock" aria-hidden="true">
+              <p class="mock-title" data-i18n="tutorialMockCreateClient"></p>
+              <span class="mock-label" data-i18n="tutorialMockAppType"></span>
+              <span class="mock-field" data-i18n="tutorialMockWebApp"></span>
+              <span class="mock-label" data-i18n="tutorialMockRedirectUris"></span>
+              <span class="mock-field mock-uri" id="mock-uri"></span>
+              <span class="mock-button" data-i18n="tutorialMockCreate"></span>
+            </div>
+          </li>
+
+          <li class="step">
+            <h2 data-i18n="tutorialStep6Title"></h2>
+            <p data-i18n="tutorialStep6Text"></p>
+            <div class="mock" aria-hidden="true">
+              <p class="mock-title" data-i18n="tutorialMockClientCreated"></p>
+              <span class="mock-label" data-i18n="tutorialMockClientId"></span>
+              <span class="mock-field mock-highlight">1234567890-abc123.apps.googleusercontent.com</span>
+            </div>
+          </li>
+        </ol>
+        <p class="hint" data-i18n="tutorialLanguageNote"></p>
+      </details>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
