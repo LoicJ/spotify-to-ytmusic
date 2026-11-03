@@ -35,18 +35,24 @@
   "host_permissions": [
     "https://open.spotify.com/*",
     "https://spotify.link/*",
-    "https://spoti.fi/*"
+    "https://spoti.fi/*",
+    "https://api.deezer.com/*",
+    "https://www.deezer.com/*",
+    "https://link.deezer.com/*",
+    "https://deezer.page.link/*",
+    "https://dzr.page.link/*"
   ],
   "content_scripts": [
     {
       "matches": [
-        "https://open.spotify.com/*"
+        "https://open.spotify.com/*",
+        "https://www.deezer.com/*"
       ],
       "js": [
-        "src/content/spotify-page.js"
+        "src/content/music-page.js"
       ],
       "css": [
-        "src/content/spotify-page.css"
+        "src/content/music-page.css"
       ],
       "run_at": "document_idle"
     },

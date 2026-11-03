@@ -1,9 +1,10 @@
-// Playlist page: lists the songs of a Spotify playlist. Each "Play" button opens the
+// Playlist page: lists the songs of a Spotify or Deezer playlist. Each "Play" button opens the
 // song in YouTube Music, always in the same tab.
 
-import { fetchPlaylist } from '../lib/spotify.js';
+import { fetchPlaylist, SOURCES } from '../lib/resolve.js';
 
 const t = (key, substitutions) => chrome.i18n.getMessage(key, substitutions);
+const eyebrowEl = document.getElementById('eyebrow');
 const titleEl = document.getElementById('title');
 const metaEl = document.getElementById('meta');
 const noteEl = document.getElementById('note');
@@ -143,7 +144,7 @@ function onSaveProgress(message) {
 }
 
 /** Saves the playlist through the service worker; the port stays open until the save ends. */
-function savePlaylist(spotifyId, playlist) {
+function savePlaylist(source, id, playlist) {
   saveButton.disabled = true;
   const port = chrome.runtime.connect({ name: 'save-playlist' });
   // Pings keep the service worker awake during a long save.
@@ -161,27 +162,31 @@ function savePlaylist(spotifyId, playlist) {
     clearInterval(ping);
     saveButton.disabled = false;
   });
-  port.postMessage({ type: 'save', spotifyId, title: playlist.title, tracks: playlist.tracks });
+  port.postMessage({ type: 'save', source, id, title: playlist.title, tracks: playlist.tracks });
 }
 
 async function load() {
-  const id = new URLSearchParams(location.search).get('id') ?? '';
-  if (!/^[A-Za-z0-9]{22}$/.test(id)) {
-    showError(t('errorNotSpotify'));
+  const params = new URLSearchParams(location.search);
+  const source = params.get('source') ?? 'spotify';
+  const id = params.get('id') ?? '';
+  const service = SOURCES[source];
+  if (!service?.validId(id)) {
+    showError(t('errorNotMusicLink'));
     return;
   }
+  eyebrowEl.textContent = t('playlistEyebrow', [service.name]);
   statusEl.textContent = t('playlistLoading');
   try {
-    const playlist = await fetchPlaylist(id);
+    const playlist = await fetchPlaylist(source, id);
     statusEl.textContent = '';
     document.title = `${playlist.title} · YouTube Music`;
     titleEl.textContent = playlist.title;
 
     metaEl.textContent = `${t('playlistCount', [String(playlist.totalTracks)])} · `;
-    const spotifyLink = document.createElement('a');
-    spotifyLink.href = `https://open.spotify.com/playlist/${id}`;
-    spotifyLink.textContent = t('playlistOpenSpotify');
-    metaEl.append(spotifyLink);
+    const sourceLink = document.createElement('a');
+    sourceLink.href = service.url('playlist', id);
+    sourceLink.textContent = t('playlistOpenSource', [service.name]);
+    metaEl.append(sourceLink);
 
     if (playlist.totalTracks > playlist.tracks.length) {
       noteEl.textContent = t('playlistTruncated', [String(playlist.tracks.length), String(playlist.totalTracks)]);
@@ -189,7 +194,7 @@ async function load() {
     }
     listEl.append(...playlist.tracks.map(trackRow));
     saveBox.hidden = false;
-    saveButton.addEventListener('click', () => savePlaylist(id, playlist));
+    saveButton.addEventListener('click', () => savePlaylist(source, id, playlist));
   } catch (error) {
     console.warn('Could not load the playlist', error);
     showError(t('playlistError'));

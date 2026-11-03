@@ -3,7 +3,7 @@
     "message": "Spotify to YouTube Music"
   },
   "extDescription": {
-    "message": "Open Spotify songs, albums and playlists in YouTube Music."
+    "message": "Open Spotify and Deezer songs, albums and playlists in YouTube Music."
   },
   "menuOpenLink": {
     "message": "Open link in YouTube Music"
@@ -18,10 +18,10 @@
     "message": "Searching…"
   },
   "popupTitle": {
-    "message": "Open Spotify music in YouTube Music"
+    "message": "Open Spotify or Deezer music in YouTube Music"
   },
   "popupLabel": {
-    "message": "Spotify link"
+    "message": "Spotify or Deezer link"
   },
   "popupPlaceholder": {
     "message": "https://open.spotify.com/track/…"
@@ -35,11 +35,8 @@
   "searchNoMatch": {
     "message": "No exact match found. Pick the song from these results."
   },
-  "errorNotSpotify": {
-    "message": "This is not a Spotify link."
-  },
   "errorUnsupportedType": {
-    "message": "This type of Spotify link is not supported yet ($TYPE$).",
+    "message": "This type of link is not supported yet ($TYPE$).",
     "placeholders": {
       "type": {
         "content": "$1"
@@ -50,7 +47,12 @@
     "message": "Something went wrong. Try again in a moment."
   },
   "playlistEyebrow": {
-    "message": "Spotify playlist"
+    "message": "$SOURCE$ playlist",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
   },
   "playlistCount": {
     "message": "$COUNT$ songs",
@@ -61,7 +63,7 @@
     }
   },
   "playlistTruncated": {
-    "message": "Spotify only shares the first $SHOWN$ of $TOTAL$ songs.",
+    "message": "Only the first $SHOWN$ of $TOTAL$ songs could be read.",
     "placeholders": {
       "shown": {
         "content": "$1"
@@ -82,9 +84,6 @@
   },
   "playlistError": {
     "message": "Could not read this playlist. It may be private."
-  },
-  "playlistOpenSpotify": {
-    "message": "Open on Spotify"
   },
   "popupSettings": {
     "message": "Settings"
@@ -211,10 +210,13 @@
     "message": "No song was found on YouTube Music, so no playlist was created."
   },
   "savePlaylistDescription": {
-    "message": "Imported from Spotify: $URL$",
+    "message": "Imported from $SOURCE$: $URL$",
     "placeholders": {
-      "url": {
+      "source": {
         "content": "$1"
+      },
+      "url": {
+        "content": "$2"
       }
     }
   },
@@ -322,5 +324,16 @@
   },
   "tutorialLanguageNote": {
     "message": "Screenshots show Google Cloud in French; the buttons are in the same places in other languages. Steps 4 to 6 are simplified drawings."
+  },
+  "errorNotMusicLink": {
+    "message": "This is not a Spotify or Deezer link."
+  },
+  "playlistOpenSource": {
+    "message": "Open on $SOURCE$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1,8 +1,8 @@
-/* Floating button on Spotify song pages, in the Atolls style: lime fill, near-black text. */
+/* Floating button on Spotify and Deezer pages, in the Atolls style: lime fill, near-black text. */
 #stym-open-button {
   position: fixed;
   right: 24px;
-  bottom: 104px; /* Stays above Spotify's player bar. */
+  bottom: 104px; /* Stays above the Spotify and Deezer player bars. */
   z-index: 2147483000;
   display: inline-flex;
   align-items: center;
@@ -17,6 +17,11 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+/* Deezer shows a sign-up banner above its player bar when signed out. */
+#stym-open-button[data-site='deezer'] {
+  bottom: 176px;
 }
 
 #stym-open-button:hover {

@@ -169,7 +169,8 @@ test('reads a playlist name and songs from the embed page', () => {
   assert.equal(playlist.title, 'All Out 80s');
   assert.equal(playlist.tracks.length, 3);
   assert.deepEqual(playlist.tracks[1], {
-    spotifyId: '2WfaOiMkCvy7F5fcp2zZ8L',
+    source: 'spotify',
+    id: '2WfaOiMkCvy7F5fcp2zZ8L',
     title: 'Take on Me',
     artists: ['a-ha'],
     durationSeconds: 225,

@@ -1,4 +1,4 @@
-// Scores YouTube Music results against a Spotify track and picks the best one.
+// Scores YouTube Music results against a Spotify or Deezer track and picks the best one.
 
 export const MIN_SCORE = 0.6;
 

@@ -1,13 +1,17 @@
-// Shows a "Play on YouTube Music" button on open.spotify.com song, album and playlist pages.
-// Spotify is a single-page app, so the URL is checked again whenever it changes.
+// Shows a "Play on YouTube Music" button on Spotify and Deezer song, album and playlist pages.
+// Both sites are single-page apps, so the URL is checked again whenever it changes.
 
 (() => {
   const BUTTON_ID = 'stym-open-button';
-  const TRACK_PATH = /^\/(?:intl-[a-z-]+\/)?(?:track|album|playlist)\/[A-Za-z0-9]{22}/;
+  const TRACK_PATH =
+    location.hostname === 'open.spotify.com'
+      ? /^\/(?:intl-[a-z-]+\/)?(?:track|album|playlist)\/[A-Za-z0-9]{22}/
+      : /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:track|album|playlist)\/\d+/;
 
   function createButton() {
     const button = document.createElement('button');
     button.id = BUTTON_ID;
+    button.dataset.site = location.hostname === 'open.spotify.com' ? 'spotify' : 'deezer';
     button.type = 'button';
     button.innerHTML =
       '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';

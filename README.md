@@ -1,17 +1,20 @@
 # Spotify to YouTube Music
 
-Chrome extension that opens Spotify songs, albums and playlists in YouTube Music.
+Chrome extension that opens Spotify and Deezer songs, albums and playlists in YouTube Music.
 
 ## What it does
 
-- **Right-click a Spotify link** anywhere → "Open link in YouTube Music".
-- **On an `open.spotify.com` song, album or playlist page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
-- **Extension popup** → paste a link, or use the current tab when it is a Spotify page.
+- **Right-click a Spotify or Deezer link** anywhere → "Open link in YouTube Music".
+- **On an `open.spotify.com` or `deezer.com` song, album or playlist page** → a "Play on YouTube Music" button, bottom right (also in the right-click menu).
+- **Extension popup** → paste a link, or use the current tab when it is a Spotify or Deezer page.
 
-Supported links: `open.spotify.com/track/…`, `/album/…` and `/playlist/…` (with `intl-xx/` and `?si=`), `spotify:track:…` style URIs, `spotify.link/…` and `spoti.fi/…`.
+Supported links:
+
+- Spotify: `open.spotify.com/track/…`, `/album/…` and `/playlist/…` (with `intl-xx/` and `?si=`), `spotify:track:…` style URIs, `spotify.link/…` and `spoti.fi/…`.
+- Deezer: `deezer.com/track/…`, `/album/…` and `/playlist/…` (with or without `fr/`), and share links `link.deezer.com/…`, `deezer.page.link/…`, `dzr.page.link/…`.
 
 **Playlists** open a page of the extension that lists the songs. Each "Play" button opens the song in YouTube Music, always in the same tab.
-Spotify shares the first 100 songs of a playlist at most; the page says so when some are missing.
+Spotify shares the first 100 songs of a playlist at most; Deezer playlists are read up to 500 songs. The page says so when some are missing. Only public playlists can be read.
 
 **Save a playlist to YouTube Music**: the playlist page has a "Save to YouTube Music" button. It finds each song with a YouTube Music search in a small separate window, then creates a private playlist in your library with the YouTube Data API v3. Songs not found are listed at the end.
 
@@ -28,7 +31,7 @@ Quota: 10,000 units a day. Each song added costs 50 units, so a 100-song playlis
 
 ## How the match works
 
-1. Read title, artists and duration (song) or year (album) from the public Spotify page, or from its embed player page. No Spotify API key needed.
+1. Read title, artists and duration (song) or year (album): for Spotify from the public page or its embed player page, for Deezer from its public API. No key needed for either.
 2. Open a YouTube Music search (`artist + title`) in a new tab.
 3. On that page, read the visible results, including each result's type (song, official video, user upload).
 4. Score each result on title, artists, version words (remix, live, radio edit, deluxe…) and type or year, then open the best song or album.

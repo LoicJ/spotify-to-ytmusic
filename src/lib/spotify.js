@@ -173,11 +173,12 @@ export function parseEmbedPlaylist(html) {
   const tracks = [];
   for (const entry of entity.trackList) {
     // Podcast episodes can sit in playlists too: only songs are kept.
-    const spotifyId = String(entry?.uri ?? '').match(/^spotify:track:([A-Za-z0-9]{22})$/)?.[1];
-    if (!spotifyId || !entry.title) continue;
+    const id = String(entry?.uri ?? '').match(/^spotify:track:([A-Za-z0-9]{22})$/)?.[1];
+    if (!id || !entry.title) continue;
     const duration = Number(entry.duration);
     tracks.push({
-      spotifyId,
+      source: 'spotify',
+      id,
       title: entry.title,
       artists: String(entry.subtitle ?? '').split(', ').map((a) => a.trim()).filter(Boolean),
       durationSeconds: Number.isFinite(duration) && duration > 0 ? Math.round(duration / 1000) : null,

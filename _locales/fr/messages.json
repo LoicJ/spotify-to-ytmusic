@@ -3,7 +3,7 @@
     "message": "Spotify vers YouTube Music"
   },
   "extDescription": {
-    "message": "Ouvre les chansons, albums et playlists Spotify dans YouTube Music."
+    "message": "Ouvre les titres, albums et playlists Spotify et Deezer dans YouTube Music."
   },
   "menuOpenLink": {
     "message": "Ouvrir le lien dans YouTube Music"
@@ -18,10 +18,10 @@
     "message": "Recherche…"
   },
   "popupTitle": {
-    "message": "Ouvrir de la musique Spotify dans YouTube Music"
+    "message": "Ouvrir de la musique Spotify ou Deezer dans YouTube Music"
   },
   "popupLabel": {
-    "message": "Lien Spotify"
+    "message": "Lien Spotify ou Deezer"
   },
   "popupPlaceholder": {
     "message": "https://open.spotify.com/track/…"
@@ -35,11 +35,8 @@
   "searchNoMatch": {
     "message": "Pas de correspondance exacte. Choisis la chanson dans ces résultats."
   },
-  "errorNotSpotify": {
-    "message": "Ce n'est pas un lien Spotify."
-  },
   "errorUnsupportedType": {
-    "message": "Ce type de lien Spotify n’est pas encore pris en charge ($TYPE$).",
+    "message": "Ce type de lien n’est pas encore pris en charge ($TYPE$).",
     "placeholders": {
       "type": {
         "content": "$1"
@@ -50,7 +47,12 @@
     "message": "Un problème est survenu. Réessaie dans un instant."
   },
   "playlistEyebrow": {
-    "message": "Playlist Spotify"
+    "message": "Playlist $SOURCE$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
   },
   "playlistCount": {
     "message": "$COUNT$ titres",
@@ -61,7 +63,7 @@
     }
   },
   "playlistTruncated": {
-    "message": "Spotify ne partage que les $SHOWN$ premiers titres sur $TOTAL$.",
+    "message": "Seuls les $SHOWN$ premiers titres sur $TOTAL$ ont pu être lus.",
     "placeholders": {
       "shown": {
         "content": "$1"
@@ -82,9 +84,6 @@
   },
   "playlistError": {
     "message": "Impossible de lire cette playlist. Elle est peut-être privée."
-  },
-  "playlistOpenSpotify": {
-    "message": "Ouvrir sur Spotify"
   },
   "popupSettings": {
     "message": "Réglages"
@@ -211,10 +210,13 @@
     "message": "Aucun titre trouvé sur YouTube Music, donc aucune playlist créée."
   },
   "savePlaylistDescription": {
-    "message": "Importée depuis Spotify : $URL$",
+    "message": "Importée depuis $SOURCE$ : $URL$",
     "placeholders": {
-      "url": {
+      "source": {
         "content": "$1"
+      },
+      "url": {
+        "content": "$2"
       }
     }
   },
@@ -322,5 +324,16 @@
   },
   "tutorialLanguageNote": {
     "message": "Les captures montrent Google Cloud en français. Les étapes 4 à 6 sont des schémas simplifiés."
+  },
+  "errorNotMusicLink": {
+    "message": "Ce n’est pas un lien Spotify ou Deezer."
+  },
+  "playlistOpenSource": {
+    "message": "Ouvrir sur $SOURCE$",
+    "placeholders": {
+      "source": {
+        "content": "$1"
+      }
+    }
   }
 }

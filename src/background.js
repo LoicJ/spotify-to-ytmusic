@@ -3,12 +3,11 @@
 // Playlists open the extension's playlist page, which sends 'play-track' for each song,
 // and can save the playlist to YouTube Music through a 'save-playlist' port.
 //
-// Flow: read the Spotify track or album, open a YouTube Music search in a new tab and
+// Flow: read the Spotify or Deezer track or album, open a YouTube Music search in a new tab and
 // remember what to look for in that tab. The search page script then sends the visible
 // results back, the best match is picked here, and the page opens it.
 
-import { prepareSpotifyLink, prepareTrack, UnsupportedLinkError } from './lib/resolve.js';
-import { parseSpotifyLink } from './lib/spotify.js';
+import { parseMusicLink, prepareLink, prepareTrack, SOURCES, UnsupportedLinkError } from './lib/resolve.js';
 import { albumUrl, parseAlbumRows, parseResultRows, watchUrl } from './lib/ytmusic.js';
 import { pickBestAlbum, pickBestMatch } from './lib/match.js';
 import {
@@ -22,7 +21,7 @@ import {
   YouTubeApiError,
 } from './lib/youtube-api.js';
 
-/** How to find each Spotify type among the search results, and where the match lives. */
+/** How to find each type of link among the search results, and where the match lives. */
 const MATCHERS = {
   track: {
     pick: (item, rows) => pickBestMatch(item, parseResultRows(rows)),
@@ -40,7 +39,17 @@ function targetUrl(target) {
 
 const MENU_LINK = 'open-link-in-ytmusic';
 const MENU_PAGE = 'open-page-in-ytmusic';
-const SPOTIFY_LINK_PATTERNS = ['https://open.spotify.com/*', 'https://spotify.link/*', 'https://spoti.fi/*'];
+const LINK_PATTERNS = [
+  'https://open.spotify.com/*',
+  'https://spotify.link/*',
+  'https://spoti.fi/*',
+  'https://www.deezer.com/*',
+  'https://deezer.com/*',
+  'https://link.deezer.com/*',
+  'https://deezer.page.link/*',
+  'https://dzr.page.link/*',
+];
+const PAGE_PATTERNS = ['https://open.spotify.com/*', 'https://www.deezer.com/*'];
 const PENDING_TTL_MS = 2 * 60 * 1000;
 const RESOLVE_TIMEOUT_MS = 30 * 1000;
 // The OAuth client ID lives in local storage, set on the settings page; the token in session storage.
@@ -53,13 +62,13 @@ chrome.runtime.onInstalled.addListener(() => {
       id: MENU_LINK,
       title: chrome.i18n.getMessage('menuOpenLink'),
       contexts: ['link'],
-      targetUrlPatterns: SPOTIFY_LINK_PATTERNS,
+      targetUrlPatterns: LINK_PATTERNS,
     });
     chrome.contextMenus.create({
       id: MENU_PAGE,
       title: chrome.i18n.getMessage('menuOpenPage'),
       contexts: ['page'],
-      documentUrlPatterns: ['https://open.spotify.com/*'],
+      documentUrlPatterns: PAGE_PATTERNS,
     });
   });
 });
@@ -77,7 +86,7 @@ async function prepareCached(link) {
   const key = `prepared:${link}`;
   const cached = await store.get(key);
   if (cached) return cached;
-  const prepared = await prepareSpotifyLink(link);
+  const prepared = await prepareLink(link);
   await store.set(key, prepared);
   return prepared;
 }
@@ -87,7 +96,9 @@ async function openInYouTubeMusic(link, sourceTab) {
   if (prepared.type === 'playlist') {
     // Playlists open the extension's own page, which lists the songs.
     await chrome.tabs.create({
-      url: chrome.runtime.getURL(`src/playlist/playlist.html?id=${encodeURIComponent(prepared.spotifyId)}`),
+      url: chrome.runtime.getURL(
+        `src/playlist/playlist.html?source=${prepared.source}&id=${encodeURIComponent(prepared.id)}`,
+      ),
       index: sourceTab ? sourceTab.index + 1 : undefined,
       openerTabId: sourceTab?.id,
     });
@@ -118,7 +129,7 @@ async function playerTab(playlistTab, url) {
  * With reuseTab, songs from a playlist page all play in the same tab.
  */
 async function openPrepared(prepared, { sourceTab, reuseTab = false }) {
-  const matchKey = `match:${prepared.type}:${prepared.spotifyId}`;
+  const matchKey = `match:${prepared.source}:${prepared.type}:${prepared.id}`;
   const known = await store.get(matchKey);
   const url = known ? targetUrl(known) : prepared.searchUrl;
   const tab = reuseTab
@@ -164,7 +175,7 @@ async function pickMatch(tabId, rows) {
 /** Finds a playlist song's YouTube video ID with a search in the given tab, or null. */
 async function resolveTrack(track, tabId) {
   const prepared = prepareTrack(track);
-  const matchKey = `match:track:${prepared.spotifyId}`;
+  const matchKey = `match:${prepared.source}:track:${prepared.id}`;
   const known = await store.get(matchKey);
   if (known) return known.id;
   const result = new Promise((resolve) => {
@@ -244,7 +255,7 @@ function saveErrorKey(error) {
  * small separate window (kept visible so the page renders), then creates a private playlist.
  * Progress goes back over the port; closing the playlist page stops the save.
  */
-async function savePlaylist(port, { spotifyId, title, tracks }) {
+async function savePlaylist(port, { source, id, title, tracks }) {
   let stopped = false;
   let windowId;
   const closeWindow = async () => {
@@ -286,7 +297,8 @@ async function savePlaylist(port, { spotifyId, title, tracks }) {
     }
 
     post({ phase: 'add', done: 0, total: found.length });
-    const description = chrome.i18n.getMessage('savePlaylistDescription', [`https://open.spotify.com/playlist/${spotifyId}`]);
+    const service = SOURCES[source] ?? SOURCES.spotify;
+    const description = chrome.i18n.getMessage('savePlaylistDescription', [service.name, service.url('playlist', id)]);
     const playlistId = await withToken((token) => createPlaylist(token, { title, description }));
     let added = 0;
     let quotaReached = false;
@@ -327,7 +339,7 @@ chrome.runtime.onConnect.addListener((port) => {
 function errorMessage(error) {
   if (error instanceof UnsupportedLinkError) {
     return error.type === 'none'
-      ? chrome.i18n.getMessage('errorNotSpotify')
+      ? chrome.i18n.getMessage('errorNotMusicLink')
       : chrome.i18n.getMessage('errorUnsupportedType', [error.type]);
   }
   return chrome.i18n.getMessage('errorGeneric');
@@ -343,7 +355,7 @@ async function setBadge(tabId, text, title) {
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const link = info.menuItemId === MENU_LINK ? info.linkUrl : info.pageUrl;
   try {
-    if (!parseSpotifyLink(link)) throw new UnsupportedLinkError('none');
+    if (!parseMusicLink(link)) throw new UnsupportedLinkError('none');
     await openInYouTubeMusic(link, tab);
     await setBadge(tab?.id, '');
   } catch (error) {

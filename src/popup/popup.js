@@ -1,6 +1,6 @@
-// Popup: paste a Spotify link (prefilled from the current tab when it is one) and open it.
+// Popup: paste a Spotify or Deezer link (prefilled from the current tab when it is one) and open it.
 
-import { parseSpotifyLink } from '../lib/spotify.js';
+import { parseMusicLink } from '../lib/resolve.js';
 
 const form = document.getElementById('form');
 const input = document.getElementById('link');
@@ -18,9 +18,9 @@ function showStatus(text, isError = false) {
   status.classList.toggle('error', isError);
 }
 
-// Prefill with the current tab when it is a Spotify page (activeTab gives access to its URL).
+// Prefill with the current tab when it is a Spotify or Deezer page (activeTab gives access to its URL).
 chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
-  if (tab?.url && parseSpotifyLink(tab.url)) input.value = tab.url;
+  if (tab?.url && parseMusicLink(tab.url)) input.value = tab.url;
   input.focus();
   input.select();
 });
@@ -28,8 +28,8 @@ chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const link = input.value.trim();
-  if (!parseSpotifyLink(link)) {
-    showStatus(chrome.i18n.getMessage('errorNotSpotify'), true);
+  if (!parseMusicLink(link)) {
+    showStatus(chrome.i18n.getMessage('errorNotMusicLink'), true);
     return;
   }
   submit.disabled = true;
