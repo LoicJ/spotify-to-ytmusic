@@ -2,7 +2,7 @@
   "name": "spotify-to-ytmusic",
   "version": "0.1.0",
   "private": true,
-  "description": "Chrome extension that opens Spotify and Deezer links in YouTube Music.",
+  "description": "Chrome extension that opens Spotify, Deezer and Apple Music links in YouTube Music.",
   "type": "module",
   "scripts": {
     "test": "node --test",

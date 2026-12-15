@@ -3,7 +3,7 @@
     "message": "Spotify vers YouTube Music"
   },
   "extDescription": {
-    "message": "Ouvre les titres, albums et playlists Spotify et Deezer dans YouTube Music."
+    "message": "Ouvre les titres, albums et playlists Spotify, Deezer et Apple Music dans YouTube Music."
   },
   "menuOpenLink": {
     "message": "Ouvrir le lien dans YouTube Music"
@@ -18,10 +18,10 @@
     "message": "Recherche…"
   },
   "popupTitle": {
-    "message": "Ouvrir de la musique Spotify ou Deezer dans YouTube Music"
+    "message": "Ouvrir Spotify, Deezer ou Apple Music dans YouTube Music"
   },
   "popupLabel": {
-    "message": "Lien Spotify ou Deezer"
+    "message": "Lien Spotify, Deezer ou Apple Music"
   },
   "popupPlaceholder": {
     "message": "https://open.spotify.com/track/…"
@@ -326,7 +326,7 @@
     "message": "Les captures montrent Google Cloud en français. Les étapes 4 à 6 sont des schémas simplifiés."
   },
   "errorNotMusicLink": {
-    "message": "Ce n’est pas un lien Spotify ou Deezer."
+    "message": "Ce n’est pas un lien Spotify, Deezer ou Apple Music."
   },
   "playlistOpenSource": {
     "message": "Ouvrir sur $SOURCE$",

@@ -1,4 +1,4 @@
-// Playlist page: lists the songs of a Spotify or Deezer playlist. Each "Play" button opens the
+// Playlist page: lists the songs of a Spotify, Deezer or Apple Music playlist. Each "Play" button opens the
 // song in YouTube Music, always in the same tab.
 
 import { fetchPlaylist, SOURCES } from '../lib/resolve.js';

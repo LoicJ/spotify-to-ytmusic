@@ -3,7 +3,7 @@
 // Playlists open the extension's playlist page, which sends 'play-track' for each song,
 // and can save the playlist to YouTube Music through a 'save-playlist' port.
 //
-// Flow: read the Spotify or Deezer track or album, open a YouTube Music search in a new tab and
+// Flow: read the Spotify, Deezer or Apple Music track or album, open a YouTube Music search in a new tab and
 // remember what to look for in that tab. The search page script then sends the visible
 // results back, the best match is picked here, and the page opens it.
 
@@ -48,8 +48,12 @@ const LINK_PATTERNS = [
   'https://link.deezer.com/*',
   'https://deezer.page.link/*',
   'https://dzr.page.link/*',
+  'https://music.apple.com/*',
+  'https://geo.music.apple.com/*',
+  'https://itunes.apple.com/*',
+  'https://apple.co/*',
 ];
-const PAGE_PATTERNS = ['https://open.spotify.com/*', 'https://www.deezer.com/*'];
+const PAGE_PATTERNS = ['https://open.spotify.com/*', 'https://www.deezer.com/*', 'https://music.apple.com/*'];
 const PENDING_TTL_MS = 2 * 60 * 1000;
 const RESOLVE_TIMEOUT_MS = 30 * 1000;
 // The OAuth client ID lives in local storage, set on the settings page; the token in session storage.

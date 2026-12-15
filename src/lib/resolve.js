@@ -1,7 +1,8 @@
-// Turns a Spotify or Deezer link into what is needed to find it on YouTube Music.
+// Turns a Spotify, Deezer or Apple Music link into what is needed to find it on YouTube Music.
 
 import { fetchPlaylist as fetchSpotifyPlaylist, fetchSpotifyMetadata, parseSpotifyLink, resolveShortLink } from './spotify.js';
 import { deezerUrl, fetchDeezerMetadata, fetchDeezerPlaylist, parseDeezerLink, resolveDeezerShortLink } from './deezer.js';
+import { appleUrl, fetchAppleMetadata, fetchApplePlaylist, parseAppleLink, resolveAppleShortLink } from './apple.js';
 import { searchUrl } from './ytmusic.js';
 import { searchQuery } from './match.js';
 
@@ -27,6 +28,15 @@ export const SOURCES = {
     url: deezerUrl,
     validId: (id) => /^\d{1,20}$/.test(id),
   },
+  apple: {
+    name: 'Apple Music',
+    parse: parseAppleLink,
+    resolveShortLink: resolveAppleShortLink,
+    fetchMetadata: fetchAppleMetadata,
+    fetchPlaylist: fetchApplePlaylist,
+    url: appleUrl,
+    validId: (id) => /^[a-z]{2}:(?:\d{1,20}|pl\.[\w-]{1,100})$/.test(id),
+  },
 };
 
 export class UnsupportedLinkError extends Error {
@@ -36,7 +46,7 @@ export class UnsupportedLinkError extends Error {
   }
 }
 
-/** Parses a Spotify or Deezer link: { source, type, id }, { source, type: 'short', url }, or null. */
+/** Parses a Spotify, Deezer or Apple Music link: { source, type, id }, { source, type: 'short', url }, or null. */
 export function parseMusicLink(input) {
   for (const [source, { parse }] of Object.entries(SOURCES)) {
     const link = parse(input);

@@ -1,5 +1,5 @@
 // Runs on YouTube Music search pages. When the extension opened this tab for a
-// Spotify or Deezer song or album, it reads the visible results, asks the service worker for the best
+// Spotify, Deezer or Apple Music song or album, it reads the visible results, asks the service worker for the best
 // match and opens it. Searches made by hand are left alone.
 
 (async () => {

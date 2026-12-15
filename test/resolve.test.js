@@ -110,3 +110,23 @@ test('passes Deezer playlists on to the playlist page', async () => {
 test('rejects Deezer artists', async () => {
   await assert.rejects(prepareLink('https://www.deezer.com/fr/artist/27', { fetchImpl: fakeFetch }), UnsupportedLinkError);
 });
+
+test('tells Apple Music links apart and prepares their search', async () => {
+  assert.deepEqual(parseMusicLink('https://music.apple.com/fr/album/discovery/697194953?i=697195787'), {
+    source: 'apple',
+    type: 'track',
+    id: 'fr:697195787',
+  });
+  const fetchImpl = async (url) => {
+    assert.equal(url, 'https://itunes.apple.com/lookup?id=697195787&country=fr');
+    return { ok: true, status: 200, json: async () => JSON.parse(fixture('apple-lookup-track.json')) };
+  };
+  const result = await prepareLink('https://music.apple.com/fr/song/harder-better-faster-stronger/697195787', { fetchImpl });
+  assert.equal(result.source, 'apple');
+  assert.equal(result.searchUrl, 'https://music.youtube.com/search?q=Daft%20Punk%20Harder%20Better%20Faster%20Stronger');
+});
+
+test('passes Apple Music playlists on to the playlist page', async () => {
+  const result = await prepareLink('https://music.apple.com/fr/playlist/tubes-du-moment/pl.f4d106fed2bd41149aaacabb233eb5eb', { fetchImpl: fakeFetch });
+  assert.deepEqual(result, { source: 'apple', type: 'playlist', id: 'fr:pl.f4d106fed2bd41149aaacabb233eb5eb' });
+});

@@ -1,0 +1,38 @@
+{
+    "resultCount": 1,
+    "results": [
+        {
+            "wrapperType": "track",
+            "kind": "song",
+            "artistId": 5468295,
+            "collectionId": 697194953,
+            "trackId": 697195787,
+            "artistName": "Daft Punk",
+            "collectionName": "Discovery",
+            "trackName": "Harder Better Faster Stronger",
+            "collectionCensoredName": "Discovery",
+            "trackCensoredName": "Harder Better Faster Stronger",
+            "artistViewUrl": "https://music.apple.com/fr/artist/daft-punk/5468295?uo=4",
+            "collectionViewUrl": "https://music.apple.com/fr/album/harder-better-faster-stronger/697194953?i=697195787&uo=4",
+            "trackViewUrl": "https://music.apple.com/fr/album/harder-better-faster-stronger/697194953?i=697195787&uo=4",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/a4/4e/8da44e8f-9705-6182-686c-332714c54671/mzaf_17406318046701183138.plus.aac.p.m4a",
+            "artworkUrl30": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/30x30bb.jpg",
+            "artworkUrl60": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/60x60bb.jpg",
+            "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/100x100bb.jpg",
+            "collectionPrice": 6.99,
+            "trackPrice": 1.29,
+            "releaseDate": "2001-02-26T08:00:00Z",
+            "collectionExplicitness": "notExplicit",
+            "trackExplicitness": "notExplicit",
+            "discCount": 1,
+            "discNumber": 1,
+            "trackCount": 14,
+            "trackNumber": 4,
+            "trackTimeMillis": 224693,
+            "country": "FRA",
+            "currency": "EUR",
+            "primaryGenreName": "Dance",
+            "isStreamable": true
+        }
+    ]
+}

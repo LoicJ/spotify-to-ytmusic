@@ -1,4 +1,4 @@
-// Popup: paste a Spotify or Deezer link (prefilled from the current tab when it is one) and open it.
+// Popup: paste a Spotify, Deezer or Apple Music link (prefilled from the current tab when it is one) and open it.
 
 import { parseMusicLink } from '../lib/resolve.js';
 
@@ -18,7 +18,7 @@ function showStatus(text, isError = false) {
   status.classList.toggle('error', isError);
 }
 
-// Prefill with the current tab when it is a Spotify or Deezer page (activeTab gives access to its URL).
+// Prefill with the current tab when it is a Spotify, Deezer or Apple Music page (activeTab gives access to its URL).
 chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
   if (tab?.url && parseMusicLink(tab.url)) input.value = tab.url;
   input.focus();

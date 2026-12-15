@@ -1,4 +1,4 @@
-/* Floating button on Spotify and Deezer pages, in the Atolls style: lime fill, near-black text. */
+/* Floating button on Spotify, Deezer and Apple Music pages, in the Atolls style: lime fill, near-black text. */
 #stym-open-button {
   position: fixed;
   right: 24px;
@@ -19,8 +19,10 @@
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
 
-/* Deezer shows a sign-up banner above its player bar when signed out. */
-#stym-open-button[data-site='deezer'] {
+/* Deezer shows a sign-up banner above its player bar when signed out,
+   and Apple Music a floating player above its own banner. */
+#stym-open-button[data-site='deezer'],
+#stym-open-button[data-site='apple'] {
   bottom: 176px;
 }
 
